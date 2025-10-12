@@ -1,0 +1,364 @@
+{{ 'paint-category.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<div class="paint-category-products">
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    
+    <div class="paint-category-products__container">
+      <div class="paint-category-products__toolbar">
+        <div class="paint-category-products__count">
+          <span>{{ collection.products_count }} products found</span>
+        </div>
+        
+        <div class="paint-category-products__sort">
+          <label for="SortBy">Sort by:</label>
+          <select name="sort_by" id="SortBy" class="paint-category-products__sort-select">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected="selected"{% endif %}>
+                {{ option.name | escape }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+        
+        <div class="paint-category-products__view-toggle">
+          <button class="paint-category-products__view-btn paint-category-products__view-btn--grid active" data-view="grid">
+            <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>
+          </button>
+          <button class="paint-category-products__view-btn paint-category-products__view-btn--list" data-view="list">
+            <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="2"/><rect x="1" y="7" width="14" height="2"/><rect x="1" y="12" width="14" height="2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      {%- if collection.products.size == 0 -%}
+        <div class="paint-category-products__empty">
+          <h3>No products found</h3>
+          <p>Try adjusting your filters or search terms.</p>
+        </div>
+      {%- else -%}
+        <div class="paint-category-products__grid" 
+             data-columns-desktop="{{ section.settings.columns_desktop }}"
+             data-columns-tablet="{{ section.settings.columns_tablet }}"
+             data-columns-mobile="{{ section.settings.columns_mobile }}">
+          
+          {%- for product in collection.products -%}
+            <div class="paint-category-products__item">
+              <div class="paint-product-card">
+                
+                <!-- Product Image -->
+                <div class="paint-product-card__image">
+                  <a href="{{ product.url }}">
+                    {%- if product.featured_media -%}
+                      <img src="{{ product.featured_media | image_url: width: 400 }}" 
+                           alt="{{ product.featured_media.alt | escape }}"
+                           loading="lazy">
+                    {%- else -%}
+                      <div class="paint-product-card__placeholder">No Image</div>
+                    {%- endif -%}
+                  </a>
+                  
+                  {% if section.settings.show_stock_status %}
+                    <div class="paint-product-card__stock-badge">
+                      {%- if product.available -%}
+                        <span class="paint-product-card__stock-badge--in-stock">In Stock</span>
+                      {%- else -%}
+                        <span class="paint-product-card__stock-badge--out-of-stock">Out of Stock</span>
+                      {%- endif -%}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <!-- Product Info -->
+                <div class="paint-product-card__info">
+                  {% if section.settings.show_vendor and product.vendor != blank %}
+                    <div class="paint-product-card__brand">{{ product.vendor }}</div>
+                  {% endif %}
+                  
+                  <h3 class="paint-product-card__title">
+                    <a href="{{ product.url }}">{{ product.title }}</a>
+                  </h3>
+                  
+                  {% if section.settings.show_price %}
+                    <div class="paint-product-card__price">
+                      {%- if product.compare_at_price > product.price -%}
+                        <span class="paint-product-card__price-compare">{{ product.compare_at_price | money }}</span>
+                        <span class="paint-product-card__price-current">{{ product.price | money }}</span>
+                      {%- else -%}
+                        <span class="paint-product-card__price-current">{{ product.price | money }}</span>
+                      {%- endif -%}
+                    </div>
+                  {% endif %}
+                  
+                  {% if section.settings.show_warranty %}
+                    {%- assign warranty = product.metafields.custom.warranty -%}
+                    {% if warranty != blank %}
+                      <div class="paint-product-card__warranty">
+                        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z"/></svg>
+                        {{ warranty }} Warranty
+                      </div>
+                    {% endif %}
+                  {% endif %}
+                  
+                  {% if section.settings.show_features %}
+                    {%- assign features = product.metafields.custom.key_features -%}
+                    {% if features != blank %}
+                      <div class="paint-product-card__features">
+                        {{ features | truncate: 60 }}
+                      </div>
+                    {% endif %}
+                  {% endif %}
+                  
+                  {% if section.settings.show_sizes %}
+                    <div class="paint-product-card__sizes">
+                      {%- for variant in product.variants limit: 4 -%}
+                        {%- if variant.option1 contains 'L' or variant.option1 contains 'Litre' -%}
+                          <span class="paint-product-card__size">{{ variant.option1 }}</span>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <!-- Product Actions -->
+                <div class="paint-product-card__actions">
+                  {% if section.settings.enable_quick_view %}
+                    <button class="paint-product-card__quick-view" data-product-id="{{ product.id }}">
+                      Quick View
+                    </button>
+                  {% endif %}
+                  
+                  {% if section.settings.enable_compare %}
+                    <button class="paint-product-card__compare" data-product-id="{{ product.id }}">
+                      Compare
+                    </button>
+                  {% endif %}
+                  
+                  <a href="{{ product.url }}" class="paint-product-card__view-details">
+                    View Details
+                  </a>
+                </div>
+                
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div class="paint-category-products__pagination">
+            {% render 'pagination', paginate: paginate, anchor: '' %}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endpaginate -%}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // View toggle functionality
+  const viewButtons = document.querySelectorAll('.paint-category-products__view-btn');
+  const productGrid = document.querySelector('.paint-category-products__grid');
+  
+  viewButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      viewButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+      
+      const view = this.dataset.view;
+      productGrid.classList.toggle('paint-category-products__grid--list', view === 'list');
+    });
+  });
+  
+  // Sort functionality
+  const sortSelect = document.getElementById('SortBy');
+  if (sortSelect) {
+    sortSelect.addEventListener('change', function() {
+      const url = new URL(window.location);
+      url.searchParams.set('sort_by', this.value);
+      window.location.href = url.toString();
+    });
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Paint Category Products",
+  "class": "section-paint-category-products",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Grid Settings"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "label": "Products per page"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "columns_tablet",
+      "default": "2",
+      "label": "Columns on tablet",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "1",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "square",
+      "label": "Image aspect ratio"
+    },
+    {
+      "type": "header",
+      "content": "Product Information"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": true,
+      "label": "Show brand/vendor"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "default": true,
+      "label": "Show price"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_warranty",
+      "default": true,
+      "label": "Show warranty information"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "default": true,
+      "label": "Show key features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sizes",
+      "default": true,
+      "label": "Show available sizes"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_status",
+      "default": true,
+      "label": "Show stock status"
+    },
+    {
+      "type": "header",
+      "content": "Product Actions"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_view",
+      "default": true,
+      "label": "Enable quick view"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_compare",
+      "default": true,
+      "label": "Enable product comparison"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "Quick add to cart",
+      "options": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "bulk",
+          "label": "Bulk"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

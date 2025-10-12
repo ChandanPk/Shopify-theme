@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "paint-category-header": {
+      "type": "paint-category-header",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_collection_description": true
+      }
+    },
+    "paint-category-filters": {
+      "type": "paint-category-filters",
+      "settings": {
+        "enable_brand_filter": true,
+        "enable_price_filter": true,
+        "enable_type_filter": true,
+        "enable_warranty_filter": true,
+        "enable_finish_filter": true,
+        "enable_size_filter": true,
+        "filter_layout": "sidebar"
+      }
+    },
+    "paint-category-products": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "columns_tablet": "2",
+        "columns_mobile": "1",
+        "image_ratio": "square",
+        "show_vendor": true,
+        "show_price": true,
+        "show_rating": false,
+        "quick_add": "none"
+      }
+    }
+  },
+  "order": [
+    "paint-category-header",
+    "paint-category-filters", 
+    "paint-category-products"
+  ]
+}

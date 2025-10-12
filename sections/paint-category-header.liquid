@@ -1,0 +1,60 @@
+{{ 'paint-category.css' | asset_url | stylesheet_tag }}
+
+<div class="paint-category-header">
+  <div class="paint-category-header__container">
+    
+    {% if section.settings.show_breadcrumb %}
+    <nav class="paint-category-header__breadcrumb">
+      <a href="/" class="paint-category-header__breadcrumb-link">Home</a>
+      <span class="paint-category-header__breadcrumb-separator">/</span>
+      <span class="paint-category-header__breadcrumb-current">{{ collection.title }}</span>
+    </nav>
+    {% endif %}
+    
+    <div class="paint-category-header__content">
+      <h1 class="paint-category-header__title">{{ collection.title }}</h1>
+      
+      {% if section.settings.show_collection_description and collection.description != blank %}
+      <div class="paint-category-header__description">
+        {{ collection.description }}
+      </div>
+      {% endif %}
+      
+      <div class="paint-category-header__stats">
+        <span class="paint-category-header__count">{{ collection.products_count }} products</span>
+        <span class="paint-category-header__separator">•</span>
+        <span class="paint-category-header__brands">4 Premium Brands</span>
+      </div>
+    </div>
+    
+    <!-- Brand Quick Links -->
+    <div class="paint-category-header__brands-nav">
+      <a href="/pages/paint-brands" class="paint-category-header__brands-link">
+        <span>🎨 Shop by Paint Brands</span>
+        <small>View all premium paint brands & products</small>
+      </a>
+    </div>
+    
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Paint Category Header",
+  "class": "section-paint-category-header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb navigation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

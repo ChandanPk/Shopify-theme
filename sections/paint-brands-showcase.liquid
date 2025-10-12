@@ -1,0 +1,421 @@
+{{ 'paint-brands-showcase.css' | asset_url | stylesheet_tag }}
+{{ 'paint-brands-showcase.js' | asset_url | script_tag }}
+
+<section class="paint-brands-showcase" id="paints-section">
+  <div class="paint-brands-showcase__container">
+    
+    <!-- Section Header -->
+    <div class="paint-brands-showcase__header">
+      <h2 class="paint-brands-showcase__title">Shop by Paint Brands</h2>
+      <p class="paint-brands-showcase__subtitle">Premium quality paints from India's most trusted brands</p>
+    </div>
+
+    <!-- Brand Tabs -->
+    <div class="paint-brands-showcase__tabs">
+      <button class="paint-brands-showcase__tab active" data-brand="asian-paints">
+        <img src="https://static.asianpaints.com/content/dam/asian_paints/logo/asian-paints-logo.png" alt="Asian Paints" class="paint-brands-showcase__brand-logo">
+        <span>Asian Paints</span>
+      </button>
+      <button class="paint-brands-showcase__tab" data-brand="berger-paints">
+        <img src="https://www.bergerpaints.com/assets/images/berger-logo.png" alt="Berger Paints" class="paint-brands-showcase__brand-logo">
+        <span>Berger Paints</span>
+      </button>
+      <button class="paint-brands-showcase__tab" data-brand="nerolac-paints">
+        <img src="https://www.nerolac.com/assets/images/nerolac-logo.png" alt="Nerolac Paints" class="paint-brands-showcase__brand-logo">
+        <span>Nerolac Paints</span>
+      </button>
+      <button class="paint-brands-showcase__tab" data-brand="birla-paints">
+        <img src="https://www.birlaopus.com/assets/images/birla-opus-logo.png" alt="Birla Paints" class="paint-brands-showcase__brand-logo">
+        <span>Birla Paints</span>
+      </button>
+    </div>
+
+    <!-- Asian Paints Products -->
+    <div class="paint-brands-showcase__content active" data-content="asian-paints">
+      
+      <!-- Category: Super Luxury Range -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Super Luxury Range</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Nilaya-Arc-Matt-new.png" alt="Nilaya Arc Matt" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">10 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Nilaya Arc Matt</h4>
+              <p class="paint-brands-showcase__product-features">Lime-based finish, artisanal matt finish</p>
+              <div class="paint-brands-showcase__product-price">₹1,050/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Nilaya-Arc-Pearlescent.png" alt="Nilaya Arc Pearlescent" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">10 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Nilaya Arc Pearlescent</h4>
+              <p class="paint-brands-showcase__product-features">Lime-based finish, alluring pearl finish</p>
+              <div class="paint-brands-showcase__product-price">₹1,200/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Royale Range -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Royale Range</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Royale-Aspira.png" alt="Royale Aspira" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">8 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Royale Aspira</h4>
+              <p class="paint-brands-showcase__product-features">Water beading technology, Teflon™ surface protection</p>
+              <div class="paint-brands-showcase__product-price">₹1,011/L</div>
+              <div class="paint-brands-showcase__product-pricing">
+                <span class="paint-brands-showcase__price-detail">1L: ₹1,102</span>
+                <span class="paint-brands-showcase__price-detail">4L: ₹4,295</span>
+                <span class="paint-brands-showcase__price-detail">10L: ₹10,340</span>
+                <span class="paint-brands-showcase__price-detail">20L: ₹20,210</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Royale-Glitz.png" alt="Royale Glitz" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">8 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Royale Glitz</h4>
+              <p class="paint-brands-showcase__product-features">Ultra sheen, Teflon surface protector</p>
+              <div class="paint-brands-showcase__product-price">₹892/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Royale-Matt.png" alt="Royale Matt" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">8 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Royale Matt</h4>
+              <p class="paint-brands-showcase__product-features">Stain resistant, Teflon surface protector</p>
+              <div class="paint-brands-showcase__product-price">₹837/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Apcolite Range -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Apcolite Range</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Apcolite-Premium-Emulsion.png" alt="Apcolite Premium Emulsion" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">5 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Apcolite Premium Emulsion</h4>
+              <p class="paint-brands-showcase__product-features">Nano block technology, stain guard</p>
+              <div class="paint-brands-showcase__product-price">₹438/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Economy Range -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Economy Range</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://static.asianpaints.com/content/dam/asian_paints/products/packshots/Tractor-Emulsion.png" alt="Tractor Emulsion" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">4 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Tractor Emulsion</h4>
+              <p class="paint-brands-showcase__product-features">Anti-fade, superior washability</p>
+              <div class="paint-brands-showcase__product-price">₹209/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Berger Paints Products -->
+    <div class="paint-brands-showcase__content" data-content="berger-paints">
+      
+      <!-- Category: Luxury Range (Silk) -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Luxury Range (Silk)</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/4CAF50/white?text=Silk+Glamor+High+Sheen" alt="Silk Glamor High Sheen" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">Premium</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Silk Glamor High Sheen</h4>
+              <p class="paint-brands-showcase__product-features">Ultra smooth finish, elastomeric film, low smell</p>
+              <div class="paint-brands-showcase__product-price">Contact for Price</div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/4CAF50/white?text=Silk+Glamor+Matt" alt="Silk Glamor Matt" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">Green Pro Certified</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Silk Glamor Matt</h4>
+              <p class="paint-brands-showcase__product-features">Rich matt finish, superior cleanability</p>
+              <div class="paint-brands-showcase__product-price">Contact for Price</div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Premium Range (Easy Clean) -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Premium Range (Easy Clean)</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/4CAF50/white?text=Easy+Clean" alt="Easy Clean" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">High Washability</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Easy Clean</h4>
+              <p class="paint-brands-showcase__product-features">High washability, anti-fading, cross-linking polymers</p>
+              <div class="paint-brands-showcase__product-price">Contact for Price</div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Nerolac Paints Products -->
+    <div class="paint-brands-showcase__content" data-content="nerolac-paints">
+      
+      <!-- Category: Luxury Range -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Luxury Range</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/2196F3/white?text=Impressions+Kashmir" alt="Impressions Kashmir High Sheen" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">Silver Ion Technology</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Impressions Kashmir High Sheen</h4>
+              <p class="paint-brands-showcase__product-features">Kills 99% germs, anti-fungal, luxury finish</p>
+              <div class="paint-brands-showcase__product-price">Contact for Price</div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/2196F3/white?text=Impressions+Ultra+HD" alt="Impressions Ultra HD" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">Ultra Low VOC</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Impressions Ultra HD</h4>
+              <p class="paint-brands-showcase__product-features">Radiant sheen, ultra low odour</p>
+              <div class="paint-brands-showcase__product-price">Contact for Price</div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Birla Paints Products -->
+    <div class="paint-brands-showcase__content" data-content="birla-paints">
+      
+      <!-- Category: One Series (Luxury) -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">One Series (Luxury)</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/FF9800/white?text=One+Pure+Elegance" alt="One Pure Elegance" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">7 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">One Pure Elegance</h4>
+              <p class="paint-brands-showcase__product-features">Scuff-proof, stain-resistant, 1.5x crack protection</p>
+              <div class="paint-brands-showcase__product-price">₹551-720/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/FF9800/white?text=One+Pure+Elegance+Shine" alt="One Pure Elegance Shine" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">Ultra-High Sheen</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">One Pure Elegance Shine</h4>
+              <p class="paint-brands-showcase__product-features">Ultra-high sheen, radiant paint</p>
+              <div class="paint-brands-showcase__product-price">₹587-770/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Calista Series (Premium) -->
+      <div class="paint-brands-showcase__category">
+        <h3 class="paint-brands-showcase__category-title">Calista Series (Premium)</h3>
+        <div class="paint-brands-showcase__products">
+          
+          <div class="paint-brands-showcase__product">
+            <div class="paint-brands-showcase__product-image">
+              <img src="https://via.placeholder.com/300x300/FF9800/white?text=Calista+Ever+Clear" alt="Calista Ever Clear" loading="lazy">
+              <div class="paint-brands-showcase__product-badge">6 Year Warranty</div>
+            </div>
+            <div class="paint-brands-showcase__product-info">
+              <h4 class="paint-brands-showcase__product-name">Calista Ever Clear</h4>
+              <p class="paint-brands-showcase__product-features">Shield protection for walls</p>
+              <div class="paint-brands-showcase__product-price">₹375-510/L</div>
+              <div class="paint-brands-showcase__product-sizes">
+                <span class="paint-brands-showcase__size">1L</span>
+                <span class="paint-brands-showcase__size">4L</span>
+                <span class="paint-brands-showcase__size">10L</span>
+                <span class="paint-brands-showcase__size">20L</span>
+              </div>
+              <button class="paint-brands-showcase__product-btn">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Call to Action -->
+    <div class="paint-brands-showcase__cta">
+      <h3 class="paint-brands-showcase__cta-title">Need Help Choosing the Right Paint?</h3>
+      <p class="paint-brands-showcase__cta-text">Our paint experts are here to help you select the perfect paint for your project</p>
+      <div class="paint-brands-showcase__cta-buttons">
+        <a href="/pages/contact" class="paint-brands-showcase__cta-btn paint-brands-showcase__cta-btn--primary">Get Expert Advice</a>
+        <a href="/collections/paints" class="paint-brands-showcase__cta-btn paint-brands-showcase__cta-btn--secondary">View All Paints</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Paint Brands Showcase",
+  "class": "section-paint-brands-showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Shop by Paint Brands"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Premium quality paints from India's most trusted brands"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paint Brands Showcase",
+      "settings": {
+        "title": "Shop by Paint Brands",
+        "subtitle": "Premium quality paints from India's most trusted brands"
+      }
+    }
+  ]
+}
+{% endschema %}

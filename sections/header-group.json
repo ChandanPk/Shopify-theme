@@ -1,7 +1,14 @@
 {
-  "name": "Clean Header Group",
+  "name": "Enhanced Header Group",
   "type": "header",
   "sections": {
+    "promotional_banner": {
+      "type": "promotional-banner",
+      "settings": {
+        "enable_auto_rotate": true,
+        "rotation_speed": 4
+      }
+    },
     "clean_header": {
       "type": "header-clean",
       "settings": {
@@ -13,6 +20,7 @@
     }
   },
   "order": [
+    "promotional_banner",
     "clean_header"
   ]
 }

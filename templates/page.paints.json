@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+      }
+    },
+    "paint_brands_showcase": {
+      "type": "paint-brands-showcase",
+      "settings": {
+        "title": "Premium Paint Brands",
+        "subtitle": "Discover quality paints from India's most trusted manufacturers"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "paint_brands_showcase"
+  ]
+}

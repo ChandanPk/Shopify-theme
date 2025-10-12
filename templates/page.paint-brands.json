@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "paint-brands-header": {
+      "type": "page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "paint-brands-showcase": {
+      "type": "paint-brands-showcase",
+      "settings": {
+        "title": "Shop by Paint Brands",
+        "subtitle": "Premium quality paints from India's most trusted brands"
+      }
+    }
+  },
+  "order": [
+    "paint-brands-header",
+    "paint-brands-showcase"
+  ]
+}

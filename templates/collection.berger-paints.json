@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "brand-header": {
+      "type": "collection-banner-clean",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "banner_height": "medium"
+      }
+    },
+    "berger-paints-products": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": true,
+        "show_rating": false,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "berger-paints-info": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Berger Paints",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Berger Paints is one of India's leading paint companies with over 100 years of experience in manufacturing high-quality paints and coatings. Known for innovation and excellence, Berger offers premium ranges like Silk Glamor, Easy Clean, and Weathercoat.</p><p>With Green Pro certification and advanced formulations, Berger Paints provides eco-friendly solutions with superior performance, durability, and aesthetic appeal for both interior and exterior applications.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    }
+  },
+  "order": [
+    "brand-header",
+    "berger-paints-products",
+    "berger-paints-info"
+  ]
+}

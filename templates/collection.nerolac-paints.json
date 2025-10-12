@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "brand-header": {
+      "type": "collection-banner-clean",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "banner_height": "medium"
+      }
+    },
+    "nerolac-paints-products": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": true,
+        "show_rating": false,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "nerolac-paints-info": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Nerolac Paints",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Nerolac Paints, part of the Kansai Paint Group, is a leading paint manufacturer in India with cutting-edge technology and innovative products. Known for premium ranges like Impressions Kashmir and Beauty Gold, Nerolac offers advanced solutions with Silver Ion Technology.</p><p>With features like anti-bacterial properties, ultra-low VOC, and superior durability, Nerolac paints provide health-conscious and environmentally friendly options for modern homes and commercial spaces.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    }
+  },
+  "order": [
+    "brand-header",
+    "nerolac-paints-products",
+    "nerolac-paints-info"
+  ]
+}

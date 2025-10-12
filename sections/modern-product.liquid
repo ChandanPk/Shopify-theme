@@ -1,0 +1,340 @@
+{{ 'modern-product.css' | asset_url | stylesheet_tag }}
+{{ 'modern-product.js' | asset_url | script_tag }}
+
+<section class="modern-product" data-section="{{ section.id }}">
+  <div class="modern-product__container">
+    
+    <!-- Product Gallery -->
+    <div class="modern-product__gallery">
+      <div class="modern-product__main-image">
+        {%- if product.featured_media -%}
+          <img 
+            src="{{ product.featured_media | image_url: width: 800 }}" 
+            alt="{{ product.featured_media.alt | escape }}"
+            class="modern-product__featured-image"
+            data-main-image
+          >
+        {%- else -%}
+          <div class="modern-product__placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21,15 16,10 5,21"/>
+            </svg>
+          </div>
+        {%- endif -%}
+      </div>
+      
+      {%- if product.media.size > 1 -%}
+        <div class="modern-product__thumbnails">
+          {%- for media in product.media limit: 6 -%}
+            <button 
+              class="modern-product__thumbnail {% if forloop.first %}active{% endif %}"
+              data-thumbnail="{{ forloop.index0 }}"
+              data-media-id="{{ media.id }}"
+            >
+              <img 
+                src="{{ media | image_url: width: 150 }}" 
+                alt="{{ media.alt | escape }}"
+                loading="lazy"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Product Information -->
+    <div class="modern-product__info">
+      
+      <!-- Breadcrumb -->
+      <nav class="modern-product__breadcrumb">
+        <a href="/" class="modern-product__breadcrumb-link">Home</a>
+        <span class="modern-product__breadcrumb-separator">/</span>
+        {%- if collection -%}
+          <a href="{{ collection.url }}" class="modern-product__breadcrumb-link">{{ collection.title }}</a>
+          <span class="modern-product__breadcrumb-separator">/</span>
+        {%- endif -%}
+        <span class="modern-product__breadcrumb-current">{{ product.title }}</span>
+      </nav>
+
+      <!-- Product Title -->
+      <h1 class="modern-product__title">{{ product.title }}</h1>
+
+      <!-- Product Code/SKU -->
+      {%- if product.selected_or_first_available_variant.sku != blank -%}
+        <p class="modern-product__sku">Product Code: {{ product.selected_or_first_available_variant.sku }}</p>
+      {%- endif -%}
+
+      <!-- Price -->
+      <div class="modern-product__price-container">
+        <div class="modern-product__price" data-price>
+          {%- if product.compare_at_price > product.price -%}
+            <span class="modern-product__price-regular">{{ product.compare_at_price | money }}</span>
+            <span class="modern-product__price-sale">{{ product.price | money }}</span>
+            <span class="modern-product__price-badge">Save {{ product.compare_at_price | minus: product.price | money }}</span>
+          {%- else -%}
+            <span class="modern-product__price-current">{{ product.price | money }}</span>
+          {%- endif -%}
+        </div>
+        
+        {%- if product.price_varies -%}
+          <p class="modern-product__price-note">Price varies by variant</p>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Description -->
+      {%- if product.description != blank -%}
+        <div class="modern-product__description">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      <!-- Product Form -->
+      <form action="/cart/add" method="post" enctype="multipart/form-data" class="modern-product__form" data-product-form>
+        
+        <!-- Variant Selector -->
+        {%- unless product.has_only_default_variant -%}
+          <div class="modern-product__variants">
+            {%- for option in product.options_with_values -%}
+              <div class="modern-product__option">
+                <label class="modern-product__option-label">{{ option.name }}</label>
+                <div class="modern-product__option-values">
+                  {%- for value in option.values -%}
+                    <input 
+                      type="radio" 
+                      id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                      name="options[{{ option.name | escape }}]"
+                      value="{{ value | escape }}"
+                      class="modern-product__option-input"
+                      {% if option.selected_value == value %}checked{% endif %}
+                    >
+                    <label 
+                      for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                      class="modern-product__option-button"
+                    >
+                      {{ value }}
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <!-- Quantity Selector -->
+        <div class="modern-product__quantity">
+          <label class="modern-product__quantity-label">Quantity</label>
+          <div class="modern-product__quantity-controls">
+            <button type="button" class="modern-product__quantity-btn" data-quantity-minus>-</button>
+            <input 
+              type="number" 
+              name="quantity" 
+              value="1" 
+              min="1" 
+              class="modern-product__quantity-input"
+              data-quantity-input
+            >
+            <button type="button" class="modern-product__quantity-btn" data-quantity-plus>+</button>
+          </div>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <div class="modern-product__actions">
+          <button 
+            type="submit" 
+            name="add"
+            class="modern-product__add-to-cart"
+            data-add-to-cart
+            {% unless product.available %}disabled{% endunless %}
+          >
+            <span data-add-to-cart-text>
+              {%- if product.available -%}
+                Add to Cart
+              {%- else -%}
+                Sold Out
+              {%- endif -%}
+            </span>
+          </button>
+          
+          <!-- Buy Now Button -->
+          {%- if section.settings.show_dynamic_checkout -%}
+            {{ form | payment_button }}
+          {%- endif -%}
+        </div>
+
+        <!-- Product Variant Data -->
+        <select name="id" class="modern-product__variant-select" data-variant-select style="display: none;">
+          {%- for variant in product.variants -%}
+            <option 
+              value="{{ variant.id }}"
+              {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}
+              {% unless variant.available %}disabled{% endunless %}
+              data-price="{{ variant.price }}"
+              data-compare-price="{{ variant.compare_at_price }}"
+              data-sku="{{ variant.sku }}"
+              data-inventory="{{ variant.inventory_quantity }}"
+            >
+              {{ variant.title }} - {{ variant.price | money }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </form>
+
+      <!-- Product Features -->
+      <div class="modern-product__features">
+        <div class="modern-product__feature">
+          <svg class="modern-product__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+          <span>Premium Quality Materials</span>
+        </div>
+        
+        <div class="modern-product__feature">
+          <svg class="modern-product__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          <span>Fast Delivery Available</span>
+        </div>
+        
+        <div class="modern-product__feature">
+          <svg class="modern-product__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+            <path d="M8 12l2 2 4-4"/>
+          </svg>
+          <span>Quality Guaranteed</span>
+        </div>
+      </div>
+
+      <!-- Stock Status -->
+      {%- if product.selected_or_first_available_variant.inventory_management == 'shopify' -%}
+        <div class="modern-product__stock" data-inventory>
+          {%- assign inventory = product.selected_or_first_available_variant.inventory_quantity -%}
+          {%- if inventory > 10 -%}
+            <span class="modern-product__stock-status modern-product__stock-status--in-stock">In Stock</span>
+          {%- elsif inventory > 0 -%}
+            <span class="modern-product__stock-status modern-product__stock-status--low-stock">Only {{ inventory }} left in stock</span>
+          {%- else -%}
+            <span class="modern-product__stock-status modern-product__stock-status--out-of-stock">Out of Stock</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+  <!-- Product Details Tabs -->
+  <div class="modern-product__details">
+    <div class="modern-product__tabs">
+      <button class="modern-product__tab active" data-tab="description">Description</button>
+      <button class="modern-product__tab" data-tab="specifications">Specifications</button>
+      <button class="modern-product__tab" data-tab="shipping">Shipping & Returns</button>
+    </div>
+    
+    <div class="modern-product__tab-content">
+      <div class="modern-product__tab-panel active" data-panel="description">
+        <div class="modern-product__tab-text">
+          {{ product.description }}
+        </div>
+      </div>
+      
+      <div class="modern-product__tab-panel" data-panel="specifications">
+        <div class="modern-product__tab-text">
+          <table class="modern-product__specs-table">
+            {%- if product.metafields.custom.material -%}
+              <tr>
+                <td>Material</td>
+                <td>{{ product.metafields.custom.material }}</td>
+              </tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.dimensions -%}
+              <tr>
+                <td>Dimensions</td>
+                <td>{{ product.metafields.custom.dimensions }}</td>
+              </tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.weight -%}
+              <tr>
+                <td>Weight</td>
+                <td>{{ product.metafields.custom.weight }}</td>
+              </tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.finish -%}
+              <tr>
+                <td>Finish</td>
+                <td>{{ product.metafields.custom.finish }}</td>
+              </tr>
+            {%- endif -%}
+            <tr>
+              <td>SKU</td>
+              <td>{{ product.selected_or_first_available_variant.sku | default: 'N/A' }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      
+      <div class="modern-product__tab-panel" data-panel="shipping">
+        <div class="modern-product__tab-text">
+          <h4>Shipping Information</h4>
+          <ul>
+            <li>Free delivery on orders above ₹5,000</li>
+            <li>Same day delivery available in Bangalore</li>
+            <li>Standard delivery: 2-5 business days</li>
+            <li>Express delivery: 1-2 business days</li>
+          </ul>
+          
+          <h4>Returns Policy</h4>
+          <ul>
+            <li>30-day return policy</li>
+            <li>Items must be in original condition</li>
+            <li>Free returns for defective items</li>
+            <li>Return shipping costs may apply</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" data-product-json>
+  {{ product | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Modern Product",
+  "class": "section-modern-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout buttons",
+      "info": "Lets customers check out directly using a familiar payment method. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "Stacked"
+        },
+        {
+          "value": "thumbnail",
+          "label": "Thumbnail"
+        }
+      ],
+      "default": "thumbnail",
+      "label": "Gallery layout"
+    }
+  ]
+}
+{% endschema %}
