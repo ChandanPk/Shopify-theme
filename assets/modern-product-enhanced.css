@@ -1,0 +1,452 @@
+/* Enhanced Modern Product Page Styles */
+
+/* Color Swatches */
+.modern-product__color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.modern-product__color-input {
+  display: none;
+}
+
+.modern-product__color-swatch {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #e5e5e5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modern-product__color-swatch:hover {
+  transform: scale(1.1);
+  border-color: #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.modern-product__color-input:checked + .modern-product__color-swatch {
+  border-color: #333;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #333;
+  transform: scale(1.05);
+}
+
+.modern-product__color-name {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modern-product__color-swatch:hover .modern-product__color-name {
+  opacity: 1;
+}
+
+.modern-product__color-check {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modern-product__color-input:checked + .modern-product__color-swatch .modern-product__color-check {
+  opacity: 1;
+}
+
+/* White color swatch special styling */
+.modern-product__color-swatch[style*="FFFFFF"] .modern-product__color-check,
+.modern-product__color-swatch[style*="ffffff"] .modern-product__color-check {
+  color: #333;
+}
+
+/* Size Options */
+.modern-product__size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.modern-product__size-input {
+  display: none;
+}
+
+.modern-product__size-button {
+  padding: 12px 16px;
+  border: 2px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 50px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.modern-product__size-button:hover {
+  border-color: #333;
+  background: #f8f8f8;
+}
+
+.modern-product__size-input:checked + .modern-product__size-button {
+  border-color: #333;
+  background: #333;
+  color: #fff;
+}
+
+.modern-product__size-guide {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 12px;
+}
+
+.modern-product__size-guide:hover {
+  border-color: #333;
+  color: #333;
+}
+
+.modern-product__size-guide svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Enhanced Option Labels */
+.modern-product__option-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.modern-product__option-selected {
+  font-weight: 400;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Enhanced Features */
+.modern-product__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+  padding: 24px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.modern-product__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modern-product__feature-icon {
+  width: 24px;
+  height: 24px;
+  color: #28a745;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.modern-product__feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modern-product__feature-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.modern-product__feature-desc {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Product Highlights */
+.modern-product__highlights {
+  margin: 24px 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.modern-product__highlights-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.modern-product__highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modern-product__highlights-list li {
+  padding: 6px 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Enhanced Add to Cart Section */
+.modern-product__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.modern-product__add-to-cart {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modern-product__add-to-cart:hover {
+  background: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.modern-product__add-to-cart:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Enhanced Quantity Controls */
+.modern-product__quantity {
+  margin: 20px 0;
+}
+
+.modern-product__quantity-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.modern-product__quantity-controls {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e5e5e5;
+  border-radius: 8px;
+  width: fit-content;
+  background: #fff;
+}
+
+.modern-product__quantity-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modern-product__quantity-btn:hover {
+  background: #f8f8f8;
+  color: #000;
+}
+
+.modern-product__quantity-input {
+  width: 60px;
+  height: 44px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  background: none;
+}
+
+.modern-product__quantity-input:focus {
+  outline: none;
+}
+
+/* Enhanced Price Display */
+.modern-product__price-container {
+  margin: 20px 0;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.modern-product__price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modern-product__price-current {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+
+.modern-product__price-regular {
+  font-size: 20px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.modern-product__price-sale {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+.modern-product__price-badge {
+  background: #e74c3c;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Stock Status */
+.modern-product__stock {
+  margin: 12px 0;
+}
+
+.modern-product__stock-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modern-product__stock-status--in-stock {
+  background: #d4edda;
+  color: #155724;
+}
+
+.modern-product__stock-status--low-stock {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.modern-product__stock-status--out-of-stock {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modern-product__features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  
+  .modern-product__color-swatches {
+    gap: 8px;
+  }
+  
+  .modern-product__color-swatch {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .modern-product__size-options {
+    gap: 6px;
+  }
+  
+  .modern-product__size-button {
+    padding: 10px 12px;
+    font-size: 13px;
+    min-width: 44px;
+  }
+  
+  .modern-product__price-current,
+  .modern-product__price-sale {
+    font-size: 24px;
+  }
+  
+  .modern-product__price-regular {
+    font-size: 18px;
+  }
+}
+
+/* Size Guide Modal (if needed) */
+.modern-product__size-guide-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modern-product__size-guide-content {
+  background: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modern-product__size-guide-modal.active {
+  display: flex;
+}

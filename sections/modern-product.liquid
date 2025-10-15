@@ -1,4 +1,5 @@
 {{ 'modern-product.css' | asset_url | stylesheet_tag }}
+{{ 'modern-product-enhanced.css' | asset_url | stylesheet_tag }}
 {{ 'modern-product.js' | asset_url | script_tag }}
 
 <section class="modern-product" data-section="{{ section.id }}">
@@ -93,30 +94,114 @@
       <!-- Product Form -->
       <form action="/cart/add" method="post" enctype="multipart/form-data" class="modern-product__form" data-product-form>
         
-        <!-- Variant Selector -->
+        <!-- Enhanced Variant Selector -->
         {%- unless product.has_only_default_variant -%}
           <div class="modern-product__variants">
             {%- for option in product.options_with_values -%}
               <div class="modern-product__option">
-                <label class="modern-product__option-label">{{ option.name }}</label>
-                <div class="modern-product__option-values">
-                  {%- for value in option.values -%}
-                    <input 
-                      type="radio" 
-                      id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-                      name="options[{{ option.name | escape }}]"
-                      value="{{ value | escape }}"
-                      class="modern-product__option-input"
-                      {% if option.selected_value == value %}checked{% endif %}
-                    >
-                    <label 
-                      for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-                      class="modern-product__option-button"
-                    >
-                      {{ value }}
-                    </label>
-                  {%- endfor -%}
-                </div>
+                <label class="modern-product__option-label">
+                  {{ option.name }}
+                  <span class="modern-product__option-selected" data-selected-{{ option.name | handleize }}>
+                    {{ option.selected_value }}
+                  </span>
+                </label>
+                
+                {%- if option.name contains 'Color' or option.name contains 'Colour' -%}
+                  <!-- Color Swatches -->
+                  <div class="modern-product__color-swatches">
+                    {%- for value in option.values -%}
+                      <input 
+                        type="radio" 
+                        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                        name="options[{{ option.name | escape }}]"
+                        value="{{ value | escape }}"
+                        class="modern-product__color-input"
+                        {% if option.selected_value == value %}checked{% endif %}
+                        data-option-position="{{ option.position }}"
+                      >
+                      <label 
+                        for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                        class="modern-product__color-swatch"
+                        data-color="{{ value | handleize }}"
+                        title="{{ value }}"
+                        style="background-color: {% case value %}
+                          {% when 'Rose Gold' %}#E8B4A0
+                          {% when 'Gold' %}#FFD700
+                          {% when 'Silver' %}#C0C0C0
+                          {% when 'Black' %}#000000
+                          {% when 'White' %}#FFFFFF
+                          {% when 'Chrome' %}#C8C8C8
+                          {% when 'Brass' %}#B5A642
+                          {% when 'Copper' %}#B87333
+                          {% when 'Antique Brass' %}#8B7355
+                          {% when 'Matte Black' %}#28282B
+                          {% when 'Brushed Steel' %}#A8A8A8
+                          {% else %}#{{ value | remove: '#' }}
+                        {% endcase %};"
+                      >
+                        <span class="modern-product__color-name">{{ value }}</span>
+                        <svg class="modern-product__color-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                          <polyline points="20,6 9,17 4,12"></polyline>
+                        </svg>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                  
+                {%- elsif option.name contains 'Size' -%}
+                  <!-- Size Options -->
+                  <div class="modern-product__size-options">
+                    {%- for value in option.values -%}
+                      <input 
+                        type="radio" 
+                        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                        name="options[{{ option.name | escape }}]"
+                        value="{{ value | escape }}"
+                        class="modern-product__size-input"
+                        {% if option.selected_value == value %}checked{% endif %}
+                        data-option-position="{{ option.position }}"
+                      >
+                      <label 
+                        for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                        class="modern-product__size-button"
+                        title="{{ value }}"
+                      >
+                        {{ value }}
+                      </label>
+                    {%- endfor -%}
+                    
+                    <!-- Size Guide Link -->
+                    <button type="button" class="modern-product__size-guide" data-size-guide>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="7.5,10 12,7.5 16.5,10"/>
+                        <polyline points="7.5,14 12,16.5 16.5,14"/>
+                      </svg>
+                      Size Guide
+                    </button>
+                  </div>
+                  
+                {%- else -%}
+                  <!-- Default Option Buttons -->
+                  <div class="modern-product__option-values">
+                    {%- for value in option.values -%}
+                      <input 
+                        type="radio" 
+                        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                        name="options[{{ option.name | escape }}]"
+                        value="{{ value | escape }}"
+                        class="modern-product__option-input"
+                        {% if option.selected_value == value %}checked{% endif %}
+                        data-option-position="{{ option.position }}"
+                      >
+                      <label 
+                        for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                        class="modern-product__option-button"
+                      >
+                        {{ value }}
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
               </div>
             {%- endfor -%}
           </div>
@@ -181,14 +266,17 @@
         </select>
       </form>
 
-      <!-- Product Features -->
+      <!-- Enhanced Product Features -->
       <div class="modern-product__features">
         <div class="modern-product__feature">
           <svg class="modern-product__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 12l2 2 4-4"/>
             <circle cx="12" cy="12" r="9"/>
           </svg>
-          <span>Premium Quality Materials</span>
+          <div class="modern-product__feature-content">
+            <span class="modern-product__feature-title">Premium Quality</span>
+            <span class="modern-product__feature-desc">SS 304, Zinc Alloy & Aluminum</span>
+          </div>
         </div>
         
         <div class="modern-product__feature">
@@ -197,7 +285,10 @@
             <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
             <line x1="12" y1="22.08" x2="12" y2="12"/>
           </svg>
-          <span>Fast Delivery Available</span>
+          <div class="modern-product__feature-content">
+            <span class="modern-product__feature-title">Fast Delivery</span>
+            <span class="modern-product__feature-desc">Same day in Bangalore</span>
+          </div>
         </div>
         
         <div class="modern-product__feature">
@@ -205,8 +296,34 @@
             <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
             <path d="M8 12l2 2 4-4"/>
           </svg>
-          <span>Quality Guaranteed</span>
+          <div class="modern-product__feature-content">
+            <span class="modern-product__feature-title">Quality Guaranteed</span>
+            <span class="modern-product__feature-desc">25+ years expertise</span>
+          </div>
         </div>
+        
+        <div class="modern-product__feature">
+          <svg class="modern-product__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18l-2 13H5L3 6z"/>
+            <path d="M3 6L2 3H1"/>
+          </svg>
+          <div class="modern-product__feature-content">
+            <span class="modern-product__feature-title">Free Shipping</span>
+            <span class="modern-product__feature-desc">On orders above ₹5,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Highlights -->
+      <div class="modern-product__highlights">
+        <h3 class="modern-product__highlights-title">Product Highlights</h3>
+        <ul class="modern-product__highlights-list">
+          <li>✓ Durable construction with premium materials</li>
+          <li>✓ Easy installation with included hardware</li>
+          <li>✓ Compatible with IKEA and other furniture brands</li>
+          <li>✓ Corrosion resistant finish</li>
+          <li>✓ Modern designer aesthetic</li>
+        </ul>
       </div>
 
       <!-- Stock Status -->
@@ -299,8 +416,114 @@
   </div>
 </section>
 
+<!-- Size Guide Modal -->
+<div class="modern-product__size-guide-modal" id="sizeGuideModal">
+  <div class="modern-product__size-guide-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h3 style="margin: 0; font-size: 24px; color: #333;">Size Guide</h3>
+      <button onclick="closeSizeGuide()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">&times;</button>
+    </div>
+    
+    <div style="margin-bottom: 24px;">
+      <h4 style="color: #333; margin-bottom: 12px;">Handle Sizes</h4>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+        <thead>
+          <tr style="background: #f8f9fa;">
+            <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6;">Size</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6;">Length (mm)</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6;">Center to Center</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6;">Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: 600;">96mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">96mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">96mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">Small drawers, cabinet doors</td>
+          </tr>
+          <tr style="background: #f8f9fa;">
+            <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: 600;">128mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">128mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">128mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">Medium drawers, cabinet doors</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: 600;">160mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">160mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">160mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">Large drawers, wide doors</td>
+          </tr>
+          <tr style="background: #f8f9fa;">
+            <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: 600;">192mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">192mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">192mm</td>
+            <td style="padding: 12px; border: 1px solid #dee2e6;">Extra large applications</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div style="margin-bottom: 24px;">
+      <h4 style="color: #333; margin-bottom: 12px;">How to Measure</h4>
+      <ol style="color: #666; line-height: 1.6;">
+        <li>Measure the distance between the center of existing screw holes</li>
+        <li>This measurement is your "center to center" distance</li>
+        <li>Choose the handle size that matches this measurement</li>
+        <li>For new installations, consider the size of your drawer/door</li>
+      </ol>
+    </div>
+    
+    <div style="padding: 16px; background: #e8f4fd; border-radius: 8px; border-left: 4px solid #007bff;">
+      <p style="margin: 0; color: #004085; font-size: 14px;">
+        <strong>Need help?</strong> Contact our team for personalized sizing recommendations based on your specific furniture.
+      </p>
+    </div>
+  </div>
+</div>
+
 <script type="application/json" data-product-json>
   {{ product | json }}
+</script>
+
+<script>
+// Size Guide Modal Functions
+function openSizeGuide() {
+  document.getElementById('sizeGuideModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSizeGuide() {
+  document.getElementById('sizeGuideModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Add event listener for size guide button
+document.addEventListener('DOMContentLoaded', function() {
+  const sizeGuideBtn = document.querySelector('[data-size-guide]');
+  if (sizeGuideBtn) {
+    sizeGuideBtn.addEventListener('click', openSizeGuide);
+  }
+  
+  // Close modal when clicking outside
+  document.getElementById('sizeGuideModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeSizeGuide();
+    }
+  });
+  
+  // Update selected option display
+  const optionInputs = document.querySelectorAll('.modern-product__color-input, .modern-product__size-input, .modern-product__option-input');
+  optionInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      const optionName = this.name.replace('options[', '').replace(']', '').toLowerCase().replace(/\s+/g, '-');
+      const selectedDisplay = document.querySelector(`[data-selected-${optionName}]`);
+      if (selectedDisplay) {
+        selectedDisplay.textContent = this.value;
+      }
+    });
+  });
+});
 </script>
 
 {% schema %}
