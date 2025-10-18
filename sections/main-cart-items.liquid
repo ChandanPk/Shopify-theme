@@ -17,7 +17,295 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
-{%- endstyle -%}
+
+  /* Fix cart page header overlap and center empty cart */
+  cart-items.is-empty {
+    min-height: calc(100vh - 92px); /* Full height minus header height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  cart-items.is-empty .page-width {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 2rem;
+  }
+
+  cart-items.is-empty .cart__warnings {
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+  }
+
+  cart-items.is-empty .cart__empty-text {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 2rem 0;
+    line-height: 1.2;
+  }
+
+  cart-items.is-empty .button {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 165, 0, 0.3);
+  }
+
+  cart-items.is-empty .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 165, 0, 0.4);
+  }
+
+  cart-items.is-empty .cart__login-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin: 3rem 0 1rem 0;
+  }
+
+  cart-items.is-empty .cart__login-paragraph {
+    font-size: 1rem;
+    color: #666;
+    margin: 0;
+  }
+
+  cart-items.is-empty .cart__login-paragraph a {
+    color: #FFA500;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  cart-items.is-empty .cart__login-paragraph a:hover {
+    text-decoration: underline;
+  }
+
+         @media screen and (max-width: 768px) {
+           cart-items.is-empty {
+             min-height: calc(100vh - 83px); /* Mobile header height */
+           }
+
+           cart-items.is-empty .cart__empty-text {
+             font-size: 2rem;
+           }
+
+           cart-items.is-empty .button {
+             padding: 0.875rem 1.5rem;
+             font-size: 1rem;
+           }
+         }
+
+         /* Professional Discount Banner Styles */
+         .discount-banner {
+           background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+           border-radius: 12px;
+           margin: 2rem 0;
+           box-shadow: 0 8px 32px rgba(40, 167, 69, 0.2);
+           border: 1px solid rgba(255, 255, 255, 0.1);
+           overflow: hidden;
+           position: relative;
+         }
+
+         .discount-banner::before {
+           content: '';
+           position: absolute;
+           top: 0;
+           left: 0;
+           right: 0;
+           bottom: 0;
+           background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+           animation: shimmer 3s infinite;
+         }
+
+         @keyframes shimmer {
+           0% { transform: translateX(-100%); }
+           100% { transform: translateX(100%); }
+         }
+
+         .discount-banner__content {
+           display: flex;
+           align-items: center;
+           padding: 1.5rem 2rem;
+           position: relative;
+           z-index: 1;
+         }
+
+         .discount-banner__icon {
+           color: white;
+           margin-right: 1rem;
+           flex-shrink: 0;
+         }
+
+         .discount-banner__text {
+           flex: 1;
+           color: white;
+         }
+
+         .discount-banner__title {
+           font-size: 1.5rem;
+           font-weight: 700;
+           margin: 0 0 0.5rem 0;
+           color: white;
+         }
+
+         .discount-banner__description {
+           font-size: 1rem;
+           margin: 0 0 0.75rem 0;
+           opacity: 0.95;
+           line-height: 1.4;
+         }
+
+         .discount-banner__details {
+           display: flex;
+           gap: 1.5rem;
+           flex-wrap: wrap;
+         }
+
+         .discount-banner__savings {
+           background: rgba(255, 255, 255, 0.2);
+           padding: 0.5rem 1rem;
+           border-radius: 20px;
+           font-weight: 600;
+           font-size: 0.9rem;
+         }
+
+         .discount-banner__auto {
+           background: rgba(255, 255, 255, 0.15);
+           padding: 0.5rem 1rem;
+           border-radius: 20px;
+           font-size: 0.9rem;
+           font-weight: 500;
+         }
+
+         .discount-banner__close {
+           color: white;
+           cursor: pointer;
+           padding: 0.5rem;
+           border-radius: 50%;
+           transition: background-color 0.3s ease;
+           flex-shrink: 0;
+         }
+
+         .discount-banner__close:hover {
+           background: rgba(255, 255, 255, 0.2);
+         }
+
+         /* Threshold Banner Styles */
+         .threshold-banner {
+           background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+           border-radius: 12px;
+           margin: 2rem 0;
+           box-shadow: 0 8px 32px rgba(0, 123, 255, 0.2);
+           border: 1px solid rgba(255, 255, 255, 0.1);
+           overflow: hidden;
+         }
+
+         .threshold-banner__content {
+           display: flex;
+           align-items: center;
+           padding: 1.5rem 2rem;
+         }
+
+         .threshold-banner__icon {
+           color: white;
+           margin-right: 1rem;
+           flex-shrink: 0;
+         }
+
+         .threshold-banner__text {
+           flex: 1;
+           color: white;
+         }
+
+         .threshold-banner__title {
+           font-size: 1.5rem;
+           font-weight: 700;
+           margin: 0 0 0.5rem 0;
+           color: white;
+         }
+
+         .threshold-banner__description {
+           font-size: 1rem;
+           margin: 0 0 1rem 0;
+           opacity: 0.95;
+           line-height: 1.4;
+         }
+
+         .threshold-banner__progress {
+           display: flex;
+           align-items: center;
+           gap: 1rem;
+         }
+
+         .threshold-banner__progress-bar {
+           flex: 1;
+           height: 8px;
+           background: rgba(255, 255, 255, 0.2);
+           border-radius: 4px;
+           overflow: hidden;
+         }
+
+         .threshold-banner__progress-fill {
+           height: 100%;
+           background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+           border-radius: 4px;
+           transition: width 0.5s ease;
+           width: 0%;
+         }
+
+         .threshold-banner__progress-text {
+           font-size: 0.9rem;
+           font-weight: 600;
+           color: white;
+           min-width: 100px;
+         }
+
+         /* Mobile Responsive */
+         @media screen and (max-width: 768px) {
+           .discount-banner__content,
+           .threshold-banner__content {
+             padding: 1rem 1.5rem;
+             flex-direction: column;
+             text-align: center;
+           }
+
+           .discount-banner__icon,
+           .threshold-banner__icon {
+             margin-right: 0;
+             margin-bottom: 0.5rem;
+           }
+
+           .discount-banner__details {
+             justify-content: center;
+             gap: 1rem;
+           }
+
+           .threshold-banner__progress {
+             flex-direction: column;
+             gap: 0.5rem;
+             width: 100%;
+           }
+
+           .threshold-banner__progress-text {
+             min-width: auto;
+           }
+         }
+       {%- endstyle -%}
 
 {%- unless settings.cart_type == 'drawer' -%}
   <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
@@ -32,6 +320,52 @@
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
         {{- 'general.continue_shopping' | t -}}
       </a>
+    </div>
+
+    <!-- Professional Discount Banner -->
+    <div class="discount-banner" id="discount-banner" style="display: none;">
+      <div class="discount-banner__content">
+        <div class="discount-banner__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
+            <path d="M19 15L20.09 21.26L27 22L20.09 22.74L19 29L17.91 22.74L11 22L17.91 21.26L19 15Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="discount-banner__text">
+          <h3 class="discount-banner__title">🎉 Congratulations!</h3>
+          <p class="discount-banner__description">You've unlocked our exclusive <strong>30% discount</strong> on orders over ₹5,000</p>
+          <div class="discount-banner__details">
+            <span class="discount-banner__savings">Save up to ₹1,500+</span>
+            <span class="discount-banner__auto">Applied automatically at checkout</span>
+          </div>
+        </div>
+        <div class="discount-banner__close" onclick="this.parentElement.parentElement.style.display='none'">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Threshold Banner -->
+    <div class="threshold-banner" id="threshold-banner" style="display: none;">
+      <div class="threshold-banner__content">
+        <div class="threshold-banner__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="threshold-banner__text">
+          <h3 class="threshold-banner__title">💰 Unlock 30% Off!</h3>
+          <p class="threshold-banner__description">Add <strong id="remaining-amount">₹0</strong> more to your cart to unlock our exclusive discount</p>
+          <div class="threshold-banner__progress">
+            <div class="threshold-banner__progress-bar">
+              <div class="threshold-banner__progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="threshold-banner__progress-text" id="progress-text">0% Complete</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="cart__warnings">

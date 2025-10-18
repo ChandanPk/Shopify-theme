@@ -1514,7 +1514,7 @@ a.header__icon--cart {
   }
 }
 
-/* Remove any unwanted spacing in main content */
+/* Remove any unwanted spacing in main content - but preserve header compensation */
 .content-for-layout {
   margin-top: 0 !important;
   padding-top: 0 !important;
@@ -1529,11 +1529,11 @@ a.header__icon--cart {
   margin-top: 0 !important;
 }
 
-/* Remove any spacing between header and main content */
-#MainContent {
+/* DO NOT override MainContent padding - let header-clean.css handle it */
+/* #MainContent {
   margin-top: 0 !important;
   padding-top: 0 !important;
-}
+} */
 
 /* Target potential hero content containers */
 .hero-content,
