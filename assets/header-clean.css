@@ -22,13 +22,13 @@
 
 /* Main content compensation for promotional banner + header */
 #MainContent {
-  padding-top: calc(32px + 60px); /* promotional banner height + header height */
-  margin-top: 0;
+  padding-top: calc(32px + 60px) !important; /* promotional banner height + header height */
+  margin-top: 0 !important;
 }
 
 @media (max-width: 768px) {
   #MainContent {
-    padding-top: calc(28px + 55px); /* mobile banner + mobile header */
+    padding-top: calc(28px + 55px) !important; /* mobile banner + mobile header */
   }
 }
 
@@ -41,6 +41,18 @@ body {
 .main-page-wrapper {
   margin-top: 0;
   padding-top: 0;
+}
+
+/* Universal rule to ensure all pages have proper header spacing */
+#MainContent {
+  padding-top: calc(32px + 60px) !important; /* promotional banner + header height */
+  margin-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+  #MainContent {
+    padding-top: calc(28px + 55px) !important; /* mobile promotional banner + mobile header height */
+  }
 }
 
 .header-clean__wrapper {
@@ -977,19 +989,28 @@ html, body {
   padding: 0;
 }
 
-/* Ensure content flows properly after fixed headers */
+/* Ensure content flows properly after fixed headers - override any conflicting styles */
 .template-index #MainContent,
 .template-product #MainContent,
 .template-collection #MainContent,
-.template-page #MainContent {
+.template-page #MainContent,
+.template-article #MainContent,
+.template-blog #MainContent,
+.template-cart #MainContent,
+.template-search #MainContent {
   padding-top: calc(32px + 60px) !important; /* banner + header */
+  margin-top: 0 !important;
 }
 
 @media (max-width: 768px) {
   .template-index #MainContent,
   .template-product #MainContent,
   .template-collection #MainContent,
-  .template-page #MainContent {
+  .template-page #MainContent,
+  .template-article #MainContent,
+  .template-blog #MainContent,
+  .template-cart #MainContent,
+  .template-search #MainContent {
     padding-top: calc(28px + 55px) !important; /* mobile banner + mobile header */
   }
 }
