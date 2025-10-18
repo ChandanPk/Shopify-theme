@@ -1451,5 +1451,30 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "WhatsApp Chat Widget",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "whatsapp_enabled",
+        "default": true,
+        "label": "Enable WhatsApp Chat Widget"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number",
+        "info": "Enter your WhatsApp number with country code (e.g., +1234567890)",
+        "placeholder": "+1234567890"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Default Message",
+        "info": "Pre-filled message when users click the WhatsApp button",
+        "placeholder": "Hello! I'm interested in your products."
+      }
+    ]
   }
 ]

@@ -316,6 +316,9 @@
 
     {% sections 'footer-group' %}
 
+    {%- comment -%} WhatsApp Chat Widget {%- endcomment -%}
+    {% render 'whatsapp-chat-widget' %}
+
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
       <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
