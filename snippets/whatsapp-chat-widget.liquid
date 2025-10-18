@@ -1,0 +1,335 @@
+{% comment %}
+  WhatsApp Chat Widget
+  Floating chat widget that appears in bottom-right corner
+{% endcomment %}
+
+{% if settings.whatsapp_enabled %}
+<div id="whatsapp-chat-widget" class="whatsapp-widget">
+  <!-- Chat Widget Container -->
+  <div id="whatsapp-chat-container" class="whatsapp-chat-container">
+    <!-- Chat Header -->
+    <div class="whatsapp-chat-header">
+      <span class="whatsapp-chat-title">Chat with us</span>
+      <button id="whatsapp-close-btn" class="whatsapp-close-btn" aria-label="Close chat">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Chat Body -->
+    <div class="whatsapp-chat-body">
+      <p class="whatsapp-chat-message">How can we help you today?</p>
+      {%- assign whatsapp_number = settings.whatsapp_number | default: '1234567890' -%}
+      {%- assign whatsapp_message = settings.whatsapp_message | default: 'Hello! I''m interested in your products.' | url_encode -%}
+      <a href="https://wa.me/{{ whatsapp_number }}?text={{ whatsapp_message }}" 
+         class="whatsapp-chat-button" 
+         target="_blank" 
+         rel="noopener noreferrer">
+        <svg class="whatsapp-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" fill="currentColor"/>
+        </svg>
+        <span>Let's talk on WhatsApp</span>
+        <svg class="whatsapp-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    
+    <!-- Chat Footer -->
+    <div class="whatsapp-chat-footer">
+      <span class="whatsapp-powered-by">Chat powered by</span>
+      <a href="https://www.zoko.io" target="_blank" rel="noopener noreferrer" class="whatsapp-powered-link">www.zoko.io</a>
+    </div>
+  </div>
+  
+  <!-- Floating Button -->
+  <button id="whatsapp-toggle-btn" class="whatsapp-toggle-btn" aria-label="Open WhatsApp chat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" fill="currentColor"/>
+    </svg>
+  </button>
+</div>
+
+<style>
+  /* WhatsApp Widget Styles */
+  .whatsapp-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Chat Container */
+  .whatsapp-chat-container {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 320px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .whatsapp-chat-container.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Chat Header */
+  .whatsapp-chat-header {
+    background: #000;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .whatsapp-chat-title {
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .whatsapp-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+
+  .whatsapp-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Chat Body */
+  .whatsapp-chat-body {
+    padding: 20px;
+  }
+
+  .whatsapp-chat-message {
+    margin: 0 0 16px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .whatsapp-chat-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    background: white;
+  }
+
+  .whatsapp-chat-button:hover {
+    border-color: #25D366;
+    background-color: #f8fff9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+  }
+
+  .whatsapp-icon {
+    color: #25D366;
+    flex-shrink: 0;
+  }
+
+  .whatsapp-arrow {
+    color: #333;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* Chat Footer */
+  .whatsapp-chat-footer {
+    padding: 12px 20px 16px;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .whatsapp-powered-by {
+    font-size: 12px;
+    color: #999;
+  }
+
+  .whatsapp-powered-link {
+    font-size: 12px;
+    color: #0066cc;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+
+  .whatsapp-powered-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Floating Button */
+  .whatsapp-toggle-btn {
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .whatsapp-toggle-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+  }
+
+  .whatsapp-toggle-btn:active {
+    transform: scale(0.95);
+  }
+
+  .whatsapp-toggle-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border-radius: 50%;
+    z-index: -1;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .whatsapp-widget {
+      bottom: 16px;
+      right: 16px;
+    }
+
+    .whatsapp-chat-container {
+      width: 280px;
+      bottom: 76px;
+    }
+
+    .whatsapp-toggle-btn {
+      width: 56px;
+      height: 56px;
+    }
+
+    .whatsapp-chat-button {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .whatsapp-chat-container {
+      width: calc(100vw - 32px);
+      right: -16px;
+      left: 16px;
+    }
+  }
+
+  /* Animation for button pulse */
+  @keyframes whatsapp-pulse {
+    0% {
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4), 0 0 0 8px rgba(37, 211, 102, 0.1);
+    }
+    100% {
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    }
+  }
+
+  .whatsapp-toggle-btn.pulse {
+    animation: whatsapp-pulse 2s infinite;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const widget = document.getElementById('whatsapp-chat-widget');
+    const toggleBtn = document.getElementById('whatsapp-toggle-btn');
+    const chatContainer = document.getElementById('whatsapp-chat-container');
+    const closeBtn = document.getElementById('whatsapp-close-btn');
+    let isOpen = false;
+
+    // Toggle chat widget
+    function toggleChat() {
+      isOpen = !isOpen;
+      if (isOpen) {
+        chatContainer.classList.add('open');
+        toggleBtn.classList.remove('pulse');
+      } else {
+        chatContainer.classList.remove('open');
+        // Add pulse animation after a delay
+        setTimeout(() => {
+          if (!isOpen) {
+            toggleBtn.classList.add('pulse');
+          }
+        }, 1000);
+      }
+    }
+
+    // Close chat widget
+    function closeChat() {
+      isOpen = false;
+      chatContainer.classList.remove('open');
+      setTimeout(() => {
+        if (!isOpen) {
+          toggleBtn.classList.add('pulse');
+        }
+      }, 1000);
+    }
+
+    // Event listeners
+    toggleBtn.addEventListener('click', toggleChat);
+    closeBtn.addEventListener('click', closeChat);
+
+    // Close on outside click
+    document.addEventListener('click', function(event) {
+      if (isOpen && !widget.contains(event.target)) {
+        closeChat();
+      }
+    });
+
+    // Add pulse animation on page load
+    setTimeout(() => {
+      toggleBtn.classList.add('pulse');
+    }, 2000);
+
+    // Handle WhatsApp link click
+    const whatsappButton = document.querySelector('.whatsapp-chat-button');
+    if (whatsappButton) {
+      whatsappButton.addEventListener('click', function() {
+        // Track the click if you have analytics
+        console.log('WhatsApp chat initiated');
+      });
+    }
+  });
+</script>
+
+{% endif %}
