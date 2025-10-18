@@ -405,28 +405,7 @@
       </div>
     </div>
 
-    <!-- Newsletter Section -->
-    {%- if section.settings.newsletter_enable -%}
-      <div class="footer__newsletter">
-        <h3>{{ section.settings.newsletter_heading | default: 'Subscribe to our emails' }}</h3>
-        <p>Get the latest updates on new products, exclusive offers, and design inspiration.</p>
-        {%- form 'customer' -%}
-          <div class="footer__newsletter-form">
-            <input
-              type="email"
-              name="contact[email]"
-              class="footer__newsletter-input"
-              placeholder="Enter your email"
-              required
-              autocomplete="email"
-            >
-            <button type="submit" class="footer__newsletter-button">
-              Subscribe
-            </button>
-          </div>
-        {%- endform -%}
-      </div>
-    {%- endif -%}
+    
 
     <!-- Footer Bottom -->
     <div class="footer__bottom">
