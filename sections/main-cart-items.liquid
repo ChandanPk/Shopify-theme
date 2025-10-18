@@ -110,100 +110,6 @@
            }
          }
 
-         /* Professional Discount Banner Styles */
-         .discount-banner {
-           background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-           border-radius: 12px;
-           margin: 2rem 0;
-           box-shadow: 0 8px 32px rgba(40, 167, 69, 0.2);
-           border: 1px solid rgba(255, 255, 255, 0.1);
-           overflow: hidden;
-           position: relative;
-         }
-
-         .discount-banner::before {
-           content: '';
-           position: absolute;
-           top: 0;
-           left: 0;
-           right: 0;
-           bottom: 0;
-           background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
-           animation: shimmer 3s infinite;
-         }
-
-         @keyframes shimmer {
-           0% { transform: translateX(-100%); }
-           100% { transform: translateX(100%); }
-         }
-
-         .discount-banner__content {
-           display: flex;
-           align-items: center;
-           padding: 1.5rem 2rem;
-           position: relative;
-           z-index: 1;
-         }
-
-         .discount-banner__icon {
-           color: white;
-           margin-right: 1rem;
-           flex-shrink: 0;
-         }
-
-         .discount-banner__text {
-           flex: 1;
-           color: white;
-         }
-
-         .discount-banner__title {
-           font-size: 1.5rem;
-           font-weight: 700;
-           margin: 0 0 0.5rem 0;
-           color: white;
-         }
-
-         .discount-banner__description {
-           font-size: 1rem;
-           margin: 0 0 0.75rem 0;
-           opacity: 0.95;
-           line-height: 1.4;
-         }
-
-         .discount-banner__details {
-           display: flex;
-           gap: 1.5rem;
-           flex-wrap: wrap;
-         }
-
-         .discount-banner__savings {
-           background: rgba(255, 255, 255, 0.2);
-           padding: 0.5rem 1rem;
-           border-radius: 20px;
-           font-weight: 600;
-           font-size: 0.9rem;
-         }
-
-         .discount-banner__auto {
-           background: rgba(255, 255, 255, 0.15);
-           padding: 0.5rem 1rem;
-           border-radius: 20px;
-           font-size: 0.9rem;
-           font-weight: 500;
-         }
-
-         .discount-banner__close {
-           color: white;
-           cursor: pointer;
-           padding: 0.5rem;
-           border-radius: 50%;
-           transition: background-color 0.3s ease;
-           flex-shrink: 0;
-         }
-
-         .discount-banner__close:hover {
-           background: rgba(255, 255, 255, 0.2);
-         }
 
          /* Threshold Banner Styles */
          .threshold-banner {
@@ -277,22 +183,15 @@
 
          /* Mobile Responsive */
          @media screen and (max-width: 768px) {
-           .discount-banner__content,
            .threshold-banner__content {
-             padding: 1rem 1.5rem;
+             padding: 1.5rem 1.25rem;
              flex-direction: column;
              text-align: center;
            }
 
-           .discount-banner__icon,
            .threshold-banner__icon {
              margin-right: 0;
-             margin-bottom: 0.5rem;
-           }
-
-           .discount-banner__details {
-             justify-content: center;
-             gap: 1rem;
+             margin-bottom: 1rem;
            }
 
            .threshold-banner__progress {
@@ -322,30 +221,6 @@
       </a>
     </div>
 
-    <!-- Professional Discount Banner -->
-    <div class="discount-banner" id="discount-banner" style="display: none;">
-      <div class="discount-banner__content">
-        <div class="discount-banner__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
-            <path d="M19 15L20.09 21.26L27 22L20.09 22.74L19 29L17.91 22.74L11 22L17.91 21.26L19 15Z" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="discount-banner__text">
-          <h3 class="discount-banner__title">🎉 Congratulations!</h3>
-          <p class="discount-banner__description">You've unlocked our exclusive <strong>30% discount</strong> on orders over ₹5,000</p>
-          <div class="discount-banner__details">
-            <span class="discount-banner__savings">Save up to ₹1,500+</span>
-            <span class="discount-banner__auto">Applied automatically at checkout</span>
-          </div>
-        </div>
-        <div class="discount-banner__close" onclick="this.parentElement.parentElement.style.display='none'">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </div>
-    </div>
 
     <!-- Threshold Banner -->
     <div class="threshold-banner" id="threshold-banner" style="display: none;">
