@@ -78,20 +78,20 @@
               <div class="enhanced-paint-filters__price-input">
                 <label>Min</label>
                 <span class="enhanced-paint-filters__currency">₹</span>
-                <input type="number" id="priceMin" min="0" max="10000" value="0" readonly>
+                <input type="number" id="priceMin" min="0" max="5000" value="0" readonly>
               </div>
               <div class="enhanced-paint-filters__price-input">
                 <label>Max</label>
                 <span class="enhanced-paint-filters__currency">₹</span>
-                <input type="number" id="priceMax" min="0" max="10000" value="10000" readonly>
+                <input type="number" id="priceMax" min="0" max="5000" value="5000" readonly>
               </div>
             </div>
             <div class="enhanced-paint-filters__slider-container">
               <div class="enhanced-paint-filters__slider-track">
                 <div class="enhanced-paint-filters__slider-range" id="sliderRange"></div>
               </div>
-              <input type="range" id="sliderMin" min="0" max="10000" value="0" step="100" class="enhanced-paint-filters__slider enhanced-paint-filters__slider--min">
-              <input type="range" id="sliderMax" min="0" max="10000" value="10000" step="100" class="enhanced-paint-filters__slider enhanced-paint-filters__slider--max">
+              <input type="range" id="sliderMin" min="0" max="5000" value="0" step="50" class="enhanced-paint-filters__slider enhanced-paint-filters__slider--min">
+              <input type="range" id="sliderMax" min="0" max="5000" value="5000" step="50" class="enhanced-paint-filters__slider enhanced-paint-filters__slider--max">
             </div>
           </div>
         </div>
@@ -341,15 +341,26 @@
 <script>
 // Price Range Slider Functionality
 document.addEventListener('DOMContentLoaded', function() {
+  console.log('Initializing price slider...');
+  
   const sliderMin = document.getElementById('sliderMin');
   const sliderMax = document.getElementById('sliderMax');
   const priceMin = document.getElementById('priceMin');
   const priceMax = document.getElementById('priceMax');
   const sliderRange = document.getElementById('sliderRange');
 
+  console.log('Slider elements:', { sliderMin, sliderMax, priceMin, priceMax, sliderRange });
+
+  if (!sliderMin || !sliderMax || !priceMin || !priceMax || !sliderRange) {
+    console.error('Some slider elements not found');
+    return;
+  }
+
   function updateSlider() {
     const minVal = parseInt(sliderMin.value);
     const maxVal = parseInt(sliderMax.value);
+    
+    console.log('Updating slider:', { minVal, maxVal });
     
     if (minVal >= maxVal) {
       if (this === sliderMin) {
@@ -368,20 +379,60 @@ document.addEventListener('DOMContentLoaded', function() {
     sliderRange.style.left = minPercent + '%';
     sliderRange.style.width = (maxPercent - minPercent) + '%';
     
+    console.log('Slider updated:', { minPercent, maxPercent });
+    
     updateFilters();
   }
 
   sliderMin.addEventListener('input', updateSlider);
   sliderMax.addEventListener('input', updateSlider);
   
+  // Add change events as backup
+  sliderMin.addEventListener('change', updateSlider);
+  sliderMax.addEventListener('change', updateSlider);
+  
   // Initialize slider
   updateSlider();
   
+  console.log('Price slider initialized successfully');
+  
   // Initialize filter groups - first 3 expanded by default
   const filterGroups = document.querySelectorAll('.enhanced-paint-filters__group');
+  console.log('Found filter groups:', filterGroups.length);
+  
   filterGroups.forEach((group, index) => {
     const content = group.querySelector('.enhanced-paint-filters__group-content');
     const icon = group.querySelector('.enhanced-paint-filters__toggle svg');
+    const toggleButton = group.querySelector('.enhanced-paint-filters__toggle');
+    const titleButton = group.querySelector('.enhanced-paint-filters__group-title');
+    
+    // Add click event listeners to both title and toggle button
+    [toggleButton, titleButton].forEach(element => {
+      if (element) {
+        element.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          const targetGroup = this.closest('.enhanced-paint-filters__group');
+          const targetContent = targetGroup.querySelector('.enhanced-paint-filters__group-content');
+          const targetIcon = targetGroup.querySelector('.enhanced-paint-filters__toggle svg');
+          
+          const isExpanded = targetGroup.classList.contains('expanded');
+          
+          if (isExpanded) {
+            // Collapse
+            targetGroup.classList.remove('expanded');
+            if (targetContent) targetContent.style.display = 'none';
+            if (targetIcon) targetIcon.style.transform = 'rotate(0deg)';
+          } else {
+            // Expand
+            targetGroup.classList.add('expanded');
+            if (targetContent) targetContent.style.display = 'block';
+            if (targetIcon) targetIcon.style.transform = 'rotate(180deg)';
+          }
+        });
+      }
+    });
     
     if (index < 3) {
       // First 3 groups expanded
@@ -409,18 +460,31 @@ function toggleMobileFilters() {
 }
 
 function toggleFilterGroup(button) {
+  console.log('Toggle filter group clicked');
+  
   const group = button.closest('.enhanced-paint-filters__group');
   const content = group.querySelector('.enhanced-paint-filters__group-content');
   const icon = button.querySelector('svg');
   
-  group.classList.toggle('expanded');
+  if (!group || !content || !icon) {
+    console.error('Missing elements:', { group, content, icon });
+    return;
+  }
   
-  if (group.classList.contains('expanded')) {
-    content.style.display = 'block';
-    icon.style.transform = 'rotate(180deg)';
-  } else {
+  const isExpanded = group.classList.contains('expanded');
+  
+  if (isExpanded) {
+    // Collapse
+    group.classList.remove('expanded');
     content.style.display = 'none';
     icon.style.transform = 'rotate(0deg)';
+    console.log('Collapsed group');
+  } else {
+    // Expand
+    group.classList.add('expanded');
+    content.style.display = 'block';
+    icon.style.transform = 'rotate(180deg)';
+    console.log('Expanded group');
   }
 }
 
@@ -439,7 +503,7 @@ function updateFilters() {
   // Add price range if not default
   const minPrice = document.getElementById('priceMin').value;
   const maxPrice = document.getElementById('priceMax').value;
-  if (minPrice > 0 || maxPrice < 10000) {
+  if (minPrice > 0 || maxPrice < 5000) {
     activeFilters.push({
       type: 'price',
       value: `${minPrice}-${maxPrice}`,
@@ -481,9 +545,9 @@ function updateActiveFiltersCount(count) {
 function removeFilter(type, value) {
   if (type === 'price') {
     document.getElementById('sliderMin').value = 0;
-    document.getElementById('sliderMax').value = 10000;
+    document.getElementById('sliderMax').value = 5000;
     document.getElementById('priceMin').value = 0;
-    document.getElementById('priceMax').value = 10000;
+    document.getElementById('priceMax').value = 5000;
     document.getElementById('sliderRange').style.left = '0%';
     document.getElementById('sliderRange').style.width = '100%';
   } else {
@@ -501,9 +565,9 @@ function clearAllFilters() {
   
   // Reset price range
   document.getElementById('sliderMin').value = 0;
-  document.getElementById('sliderMax').value = 10000;
+  document.getElementById('sliderMax').value = 5000;
   document.getElementById('priceMin').value = 0;
-  document.getElementById('priceMax').value = 10000;
+  document.getElementById('priceMax').value = 5000;
   document.getElementById('sliderRange').style.left = '0%';
   document.getElementById('sliderRange').style.width = '100%';
   
