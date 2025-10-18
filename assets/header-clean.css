@@ -607,11 +607,7 @@ body {
   }
 }
 
-.header-clean__cart-count--empty {
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-  opacity: 1;
-  animation: none;
-}
+/* Removed empty cart count styling since we don't show count when empty */
 
 /* Mobile Menu Toggle */
 .header-clean__menu-toggle {

@@ -300,11 +300,29 @@ class ModernProduct {
     fetch('/cart.js')
       .then(response => response.json())
       .then(cart => {
-        const cartCountElement = document.querySelector('.header-clean__cart-count');
-        if (cartCountElement) {
+        const cartWrapper = document.querySelector('.header-clean__cart-wrapper');
+        let cartCountElement = document.querySelector('.header-clean__cart-count');
+        
+        if (cart.item_count > 0) {
+          // Create cart count element if it doesn't exist
+          if (!cartCountElement) {
+            cartCountElement = document.createElement('span');
+            cartCountElement.className = 'header-clean__cart-count';
+            cartWrapper.appendChild(cartCountElement);
+          }
+          
+          // Update the count
           cartCountElement.textContent = cart.item_count;
           cartCountElement.classList.remove('header-clean__cart-count--empty');
+        } else {
+          // Remove cart count element when cart is empty
+          if (cartCountElement) {
+            cartCountElement.remove();
+          }
         }
+      })
+      .catch(error => {
+        console.error('Error updating cart count:', error);
       });
   }
   
