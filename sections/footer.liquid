@@ -86,10 +86,13 @@
 
   .footer--luxury .footer__main {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 3rem;
     margin-bottom: 3rem;
     padding: 0 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .footer--luxury .footer__column h3 {
@@ -290,7 +293,7 @@
 
   @media screen and (max-width: 768px) {
     .footer--luxury .footer__main {
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-template-columns: 1fr;
       gap: 2rem;
       padding: 0 1rem;
     }
@@ -329,28 +332,13 @@
 
     <!-- Main Footer Content -->
     <div class="footer__main">
-      <!-- Company Info -->
-      <div class="footer__column">
-        <h3>Company</h3>
-        <ul>
-          <li><a href="/pages/about">About Hardrex</a></li>
-          <li><a href="/pages/our-story">Our Story</a></li>
-          <li><a href="/pages/careers">Careers</a></li>
-          <li><a href="/pages/press">Press & Media</a></li>
-          <li><a href="/pages/sustainability">Sustainability</a></li>
-        </ul>
-      </div>
-
       <!-- Products -->
       <div class="footer__column">
         <h3>Products</h3>
         <ul>
-          <li><a href="/collections/handles">Architectural Handles</a></li>
-          <li><a href="/collections/plywood">Premium Plywood</a></li>
-          <li><a href="/collections/brass-statues">Brass Statues</a></li>
-          <li><a href="/collections/tiles">Luxury Tiles</a></li>
-          <li><a href="/collections/hardware">Hardware</a></li>
-          <li><a href="/pages/custom-solutions">Custom Solutions</a></li>
+          <li><a href="https://zguwvw-ph.myshopify.com/collections/handles-knobs-hooks">Architectural Handles</a></li>
+          <li><a href="https://zguwvw-ph.myshopify.com/collections/plywood">Premium Plywood</a></li>
+          <li><a href="https://zguwvw-ph.myshopify.com/collections/tiles">Luxury Tiles</a></li>
         </ul>
       </div>
 
@@ -364,17 +352,6 @@
           <li><a href="/pages/installation">Installation Guide</a></li>
           <li><a href="/pages/warranty">Warranty</a></li>
           <li><a href="/pages/faq">FAQ</a></li>
-        </ul>
-      </div>
-
-      <!-- Contact Info -->
-      <div class="footer__column">
-        <h3>Contact Info</h3>
-        <ul>
-          <li><a href="tel:+1234567890">+1 (234) 567-8900</a></li>
-          <li><a href="mailto:info@hardrex.com">info@hardrex.com</a></li>
-          <li>1234 Design Avenue<br>Luxury District, NY 10001</li>
-          <li>Mon-Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM</li>
         </ul>
       </div>
     </div>
