@@ -14,27 +14,91 @@
       
       <!-- Three Column Grid -->
       <div class="categories-clean__category-grid">
+        {%- liquid
+          assign handles_collection = collections['handles']
+          assign knobs_collection = collections['knobs']
+          assign hooks_collection = collections['hooks']
+
+          assign handles_image = nil
+          if handles_collection and handles_collection.products.size > 0
+            for p in handles_collection.products
+              if p.featured_image
+                assign handles_image = p.featured_image
+                break
+              endif
+            endfor
+          endif
+
+          assign knobs_image = nil
+          # Prefer explicit product for Knobs if available
+          assign preferred_knobs_product = all_products['hx-155']
+          if preferred_knobs_product and preferred_knobs_product.featured_image
+            assign knobs_image = preferred_knobs_product.featured_image
+          elsif knobs_collection and knobs_collection.products.size > 0
+            for p in knobs_collection.products
+              if p.featured_image
+                assign knobs_image = p.featured_image
+                break
+              endif
+            endfor
+          endif
+
+          assign hooks_image = nil
+          # Prefer explicit product for Hooks if available
+          assign preferred_hooks_product = all_products['hx-123']
+          if preferred_hooks_product and preferred_hooks_product.featured_image
+            assign hooks_image = preferred_hooks_product.featured_image
+          elsif hooks_collection and hooks_collection.products.size > 0
+            for p in hooks_collection.products
+              if p.featured_image
+                assign hooks_image = p.featured_image
+                break
+              endif
+            endfor
+          endif
+
+          assign combined_collection = collections['handles-knobs-hooks']
+        -%}
+
         <a href="/collections/handles-knobs-hooks" class="categories-clean__category-card">
           <div class="categories-clean__category-image">
-            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop&crop=center" alt="Handles Collection" loading="lazy">
+            {%- if handles_image -%}
+              {{ handles_image | image_url: width: 800, height: 600, crop: 'center' | image_tag: alt: 'Handles Collection', loading: 'lazy' }}
+            {%- elsif combined_collection and combined_collection.products.size > 0 and combined_collection.products.first.featured_image -%}
+              {{ combined_collection.products.first.featured_image | image_url: width: 800, height: 600, crop: 'center' | image_tag: alt: 'Handles Collection', loading: 'lazy' }}
+            {%- else -%}
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop&crop=center" alt="Handles Collection" loading="lazy">
+            {%- endif -%}
             <div class="categories-clean__category-overlay">
               <h3 class="categories-clean__category-name">Handles</h3>
             </div>
           </div>
         </a>
-        
+
         <a href="/collections/handles-knobs-hooks" class="categories-clean__category-card">
           <div class="categories-clean__category-image">
-            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&crop=center" alt="Knobs Collection" loading="lazy">
+            {%- if knobs_image -%}
+              {{ knobs_image | image_url: width: 800, height: 600, crop: 'center' | image_tag: alt: 'Knobs Collection', loading: 'lazy' }}
+            {%- elsif combined_collection and combined_collection.products.size > 1 and combined_collection.products[1].featured_image -%}
+              {{ combined_collection.products[1].featured_image | image_url: width: 800, height: 600, crop: 'center' | image_tag: alt: 'Knobs Collection', loading: 'lazy' }}
+            {%- else -%}
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&crop=center" alt="Knobs Collection" loading="lazy">
+            {%- endif -%}
             <div class="categories-clean__category-overlay">
               <h3 class="categories-clean__category-name">Knobs</h3>
             </div>
           </div>
         </a>
-        
+
         <a href="/collections/handles-knobs-hooks" class="categories-clean__category-card">
           <div class="categories-clean__category-image">
-            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop&crop=center" alt="Hooks Collection" loading="lazy">
+            {%- if hooks_image -%}
+              {{ hooks_image | image_url: width: 800, height: 600, crop: 'center' | image_tag: alt: 'Hooks Collection', loading: 'lazy' }}
+            {%- elsif combined_collection and combined_collection.products.size > 2 and combined_collection.products[2].featured_image -%}
+              {{ combined_collection.products[2].featured_image | image_url: width: 800, height: 600, crop: 'center' | image_tag: alt: 'Hooks Collection', loading: 'lazy' }}
+            {%- else -%}
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop&crop=center" alt="Hooks Collection" loading="lazy">
+            {%- endif -%}
             <div class="categories-clean__category-overlay">
               <h3 class="categories-clean__category-name">Hooks</h3>
             </div>
@@ -53,61 +117,200 @@
         </div>
         <div class="categories-clean__carousel-container" data-carousel-container="handles">
           <div class="categories-clean__carousel-track" data-carousel-track="handles">
-            <div class="categories-clean__carousel-item">
-              <div class="categories-clean__product-card">
-                <div class="categories-clean__product-image">
-                  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center" alt="Alhambra Knob" loading="lazy">
+            {%- liquid
+              assign max_items = 8
+              assign count = 0
+             
+               # Try multiple possible collection handles
+               assign handles_collection = collections['handles']
+               if handles_collection == blank or handles_collection.products.size == 0
+                 assign handles_collection = collections['handles-knobs-hooks']
+               endif
+             
+               assign knobs_collection = collections['knobs']
+               if knobs_collection == blank or knobs_collection.products.size == 0
+                 assign knobs_collection = collections['handles-knobs-hooks']
+               endif
+             
+               assign hooks_collection = collections['hooks']
+               if hooks_collection == blank or hooks_collection.products.size == 0
+                 assign hooks_collection = collections['handles-knobs-hooks']
+               endif
+             
+               # If still no collections, try the main combined collection
+               assign main_collection = collections['handles-knobs-hooks']
+             
+               # List of specific product handles to display if no collections found
+               assign product_handles = 'hx-155,hx-123,gilded-t-bar-handle,alhambra-knob,modern-cabinet-handle,brass-pull-handle,classic-knob,decorative-hook' | split: ','
+            -%}
+
+             {%- comment -%} First try handles collection {%- endcomment -%}
+             {%- if handles_collection != blank and handles_collection.products.size > 0 -%}
+              {%- for product in handles_collection.products -%}
+                {%- if count >= max_items -%}{% break %}{%- endif -%}
+                <div class="categories-clean__carousel-item">
+                  <div class="categories-clean__product-card">
+                    <a href="{{ product.url }}" class="categories-clean__product-image">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 600, height: 400, crop: 'center' | image_tag: alt: product.title, loading: 'lazy' }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag }}
+                      {%- endif -%}
+                    </a>
+                    <div class="categories-clean__product-info">
+                      <a class="categories-clean__product-name" href="{{ product.url }}">{{ product.title }}</a>
+                      <p class="categories-clean__product-price">
+                        {%- if product.compare_at_price_max > product.price_max -%}
+                          <span class="price-current">{{ product.price | money }}</span>
+                          <span class="price-compare" style="text-decoration:line-through;opacity:.7; margin-left:.4rem">{{ product.compare_at_price | money }}</span>
+                        {%- else -%}
+                          <span class="price-current">{{ product.price | money }}</span>
+                        {%- endif -%}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div class="categories-clean__product-info">
-                  <h4 class="categories-clean__product-name">Alhambra Knob</h4>
-                  <p class="categories-clean__product-price">₹ 899.00</p>
+                {%- assign count = count | plus: 1 -%}
+              {%- endfor -%}
+            {%- endif -%}
+
+             {%- comment -%} Then try knobs collection {%- endcomment -%}
+             {%- if count < max_items and knobs_collection != blank and knobs_collection.products.size > 0 -%}
+              {%- for product in knobs_collection.products -%}
+                {%- if count >= max_items -%}{% break %}{%- endif -%}
+                <div class="categories-clean__carousel-item">
+                  <div class="categories-clean__product-card">
+                    <a href="{{ product.url }}" class="categories-clean__product-image">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 600, height: 400, crop: 'center' | image_tag: alt: product.title, loading: 'lazy' }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag }}
+                      {%- endif -%}
+                    </a>
+                    <div class="categories-clean__product-info">
+                      <a class="categories-clean__product-name" href="{{ product.url }}">{{ product.title }}</a>
+                      <p class="categories-clean__product-price">
+                        {%- if product.compare_at_price_max > product.price_max -%}
+                          <span class="price-current">{{ product.price | money }}</span>
+                          <span class="price-compare" style="text-decoration:line-through;opacity:.7; margin-left:.4rem">{{ product.compare_at_price | money }}</span>
+                        {%- else -%}
+                          <span class="price-current">{{ product.price | money }}</span>
+                        {%- endif -%}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {%- assign count = count | plus: 1 -%}
+              {%- endfor -%}
+            {%- endif -%}
+
+             {%- comment -%} Then try hooks collection {%- endcomment -%}
+             {%- if count < max_items and hooks_collection != blank and hooks_collection.products.size > 0 -%}
+              {%- for product in hooks_collection.products -%}
+                {%- if count >= max_items -%}{% break %}{%- endif -%}
+                <div class="categories-clean__carousel-item">
+                  <div class="categories-clean__product-card">
+                    <a href="{{ product.url }}" class="categories-clean__product-image">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 600, height: 400, crop: 'center' | image_tag: alt: product.title, loading: 'lazy' }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag }}
+                      {%- endif -%}
+                    </a>
+                    <div class="categories-clean__product-info">
+                      <a class="categories-clean__product-name" href="{{ product.url }}">{{ product.title }}</a>
+                      <p class="categories-clean__product-price">
+                        {%- if product.compare_at_price_max > product.price_max -%}
+                          <span class="price-current">{{ product.price | money }}</span>
+                          <span class="price-compare" style="text-decoration:line-through;opacity:.7; margin-left:.4rem">{{ product.compare_at_price | money }}</span>
+                        {%- else -%}
+                          <span class="price-current">{{ product.price | money }}</span>
+                        {%- endif -%}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {%- assign count = count | plus: 1 -%}
+              {%- endfor -%}
+            {%- endif -%}
+
+             {%- comment -%} If still no products, try main combined collection {%- endcomment -%}
+             {%- if count < max_items and main_collection != blank and main_collection.products.size > 0 -%}
+               {%- for product in main_collection.products -%}
+                 {%- if count >= max_items -%}{% break %}{%- endif -%}
+                 <div class="categories-clean__carousel-item">
+                   <div class="categories-clean__product-card">
+                     <a href="{{ product.url }}" class="categories-clean__product-image">
+                       {%- if product.featured_image -%}
+                         {{ product.featured_image | image_url: width: 600, height: 400, crop: 'center' | image_tag: alt: product.title, loading: 'lazy' }}
+                       {%- else -%}
+                         {{ 'image' | placeholder_svg_tag }}
+                       {%- endif -%}
+                     </a>
+                     <div class="categories-clean__product-info">
+                       <a class="categories-clean__product-name" href="{{ product.url }}">{{ product.title }}</a>
+                       <p class="categories-clean__product-price">
+                         {%- if product.compare_at_price_max > product.price_max -%}
+                           <span class="price-current">{{ product.price | money }}</span>
+                           <span class="price-compare" style="text-decoration:line-through;opacity:.7; margin-left:.4rem">{{ product.compare_at_price | money }}</span>
+                         {%- else -%}
+                           <span class="price-current">{{ product.price | money }}</span>
+                         {%- endif -%}
+                       </p>
+                     </div>
+                   </div>
+                 </div>
+                 {%- assign count = count | plus: 1 -%}
+               {%- endfor -%}
+             {%- endif -%}
+
+             {%- comment -%} Last resort: use specific product handles {%- endcomment -%}
+             {%- if count < max_items -%}
+               {%- for handle in product_handles -%}
+                 {%- if count >= max_items -%}{% break %}{%- endif -%}
+                 {%- assign product = all_products[handle] -%}
+                 {%- if product != blank -%}
+                   <div class="categories-clean__carousel-item">
+                     <div class="categories-clean__product-card">
+                       <a href="{{ product.url }}" class="categories-clean__product-image">
+                         {%- if product.featured_image -%}
+                           {{ product.featured_image | image_url: width: 600, height: 400, crop: 'center' | image_tag: alt: product.title, loading: 'lazy' }}
+                         {%- else -%}
+                           {{ 'image' | placeholder_svg_tag }}
+                         {%- endif -%}
+                       </a>
+                       <div class="categories-clean__product-info">
+                         <a class="categories-clean__product-name" href="{{ product.url }}">{{ product.title }}</a>
+                         <p class="categories-clean__product-price">
+                           {%- if product.compare_at_price_max > product.price_max -%}
+                             <span class="price-current">{{ product.price | money }}</span>
+                             <span class="price-compare" style="text-decoration:line-through;opacity:.7; margin-left:.4rem">{{ product.compare_at_price | money }}</span>
+                           {%- else -%}
+                             <span class="price-current">{{ product.price | money }}</span>
+                           {%- endif -%}
+                         </p>
+                       </div>
+                     </div>
+                   </div>
+                   {%- assign count = count | plus: 1 -%}
+                 {%- endif -%}
+               {%- endfor -%}
+             {%- endif -%}
+
+             {%- comment -%} Final fallback: show placeholder only if absolutely no products {%- endcomment -%}
+             {%- if count == 0 -%}
+              <div class="categories-clean__carousel-item">
+                <div class="categories-clean__product-card">
+                  <div class="categories-clean__product-image">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center" alt="Hardware" loading="lazy">
+                  </div>
+                  <div class="categories-clean__product-info">
+                    <h4 class="categories-clean__product-name">Premium Hardware</h4>
+                    <p class="categories-clean__product-price">{{ 89900 | money }}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="categories-clean__carousel-item">
-              <div class="categories-clean__product-card">
-                <div class="categories-clean__product-image">
-                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop&crop=center" alt="Gilded T Bar Handle" loading="lazy">
-                </div>
-                <div class="categories-clean__product-info">
-                  <h4 class="categories-clean__product-name">Gilded T Bar Handle</h4>
-                  <p class="categories-clean__product-price">₹ 899.00</p>
-                </div>
-              </div>
-            </div>
-            <div class="categories-clean__carousel-item">
-              <div class="categories-clean__product-card">
-                <div class="categories-clean__product-image">
-                  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center" alt="Seraphine Handle" loading="lazy">
-                </div>
-                <div class="categories-clean__product-info">
-                  <h4 class="categories-clean__product-name">Seraphine Handle</h4>
-                  <p class="categories-clean__product-price">₹ 799.00</p>
-                </div>
-              </div>
-            </div>
-            <div class="categories-clean__carousel-item">
-              <div class="categories-clean__product-card">
-                <div class="categories-clean__product-image">
-                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop&crop=center" alt="Empire Handle and Knob" loading="lazy">
-                </div>
-                <div class="categories-clean__product-info">
-                  <h4 class="categories-clean__product-name">Empire Handle and Knob</h4>
-                  <p class="categories-clean__product-price">₹ 499.00</p>
-                </div>
-              </div>
-            </div>
-            <div class="categories-clean__carousel-item">
-              <div class="categories-clean__product-card">
-                <div class="categories-clean__product-image">
-                  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop&crop=center" alt="Modern Cabinet Handle" loading="lazy">
-                </div>
-                <div class="categories-clean__product-info">
-                  <h4 class="categories-clean__product-name">Modern Cabinet Handle</h4>
-                  <p class="categories-clean__product-price">₹ 650.00</p>
-                </div>
-              </div>
-            </div>
+            {%- endif -%}
           </div>
         </div>
       </div>
@@ -124,12 +327,13 @@
       <div class="categories-clean__single-category">
         <a href="/collections/plywood" class="categories-clean__category-card categories-clean__category-card--large">
           <div class="categories-clean__category-image">
-            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop&crop=center" alt="Premium Plywood Collection" loading="lazy">
+            <img src="{{ 'Premium Plywood.png' | asset_url }}" alt="Premium Plywood Collection" loading="lazy">
+            <img src="{{ 'logo on plywood.png' | asset_url }}" alt="Brand Logo" class="categories-clean__plywood-logo" loading="lazy">
             <div class="categories-clean__category-overlay">
               <h3 class="categories-clean__category-name">Premium Plywood Solutions</h3>
               <p class="categories-clean__category-desc">Red & Red Core Quality</p>
             </div>
-          </div>
+          </img>
         </a>
       </div>
       
@@ -204,7 +408,7 @@
       <div class="categories-clean__single-category">
         <a href="/collections/tiles" class="categories-clean__category-card categories-clean__category-card--large">
           <div class="categories-clean__category-image">
-            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=400&fit=crop&crop=center" alt="Quality Tiles Collection" loading="lazy">
+            <img src="{{ 'Tiles images.webp' | asset_url }}" alt="Quality Tiles Collection" loading="lazy">
             <div class="categories-clean__category-overlay">
               <h3 class="categories-clean__category-name">Premium Tiles Collection</h3>
               <p class="categories-clean__category-desc">Floor & Wall Solutions</p>
@@ -273,7 +477,8 @@
       </div>
     </div>
 
-    <!-- Paints Category Section -->
+     {%- comment -%}
+     <!-- Paints Category Section - TEMPORARILY COMMENTED OUT -->
     <div class="categories-clean__category-section">
       <div class="categories-clean__category-header">
         <h2 class="categories-clean__category-title">Paints | Asian | Berger | Nerolac | Birla</h2>
@@ -378,53 +583,49 @@
         </div>
       </div>
     </div>
+     {%- endcomment -%}
             
-    <!-- Explore Banner -->
-    <div class="categories-clean__ikea-banner">
-      <div class="categories-clean__banner-container">
+    <!-- Explore Banner - Compact Professional -->
+    <div class="categories-clean__explore-compact">
+      <div class="categories-clean__explore-container">
         
-        <!-- Left Section - Category Showcase -->
-        <div class="categories-clean__banner-section categories-clean__banner-left">
-          <div class="categories-clean__cabinet-showcase">
-            <div class="categories-clean__cabinet-image">
-              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=500&fit=crop&crop=center" alt="Handles & Hardware" loading="lazy">
-            </div>
-            <div class="categories-clean__cabinet-details">
-              <h3 class="categories-clean__cabinet-title">Premium Hardware</h3>
-              <p class="categories-clean__cabinet-description">Handles, knobs & furniture legs</p>
-            </div>
+        <!-- Left - Handles -->
+        <a href="/collections/handles-knobs-hooks" class="categories-clean__explore-card">
+          <div class="categories-clean__explore-card-image">
+            {%- if handles_image -%}
+              {{ handles_image | image_url: width: 500, height: 350, crop: 'center' | image_tag: alt: 'Handles Collection', loading: 'lazy' }}
+            {%- else -%}
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&h=350&fit=crop&crop=center" alt="Handles Collection" loading="lazy">
+            {%- endif -%}
           </div>
-        </div>
+          <div class="categories-clean__explore-card-content">
+            <h3 class="categories-clean__explore-card-title">Premium Hardware</h3>
+            <p class="categories-clean__explore-card-desc">Handles, Knobs & Hooks</p>
+          </div>
+        </a>
 
-        <!-- Middle Section - Explore All -->
-        <div class="categories-clean__banner-section categories-clean__banner-center">
-          <div class="categories-clean__explore-inspiration">
-            <div class="categories-clean__explore-image">
-              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=500&fit=crop&crop=center" alt="Complete Building Solutions" loading="lazy">
-              <div class="categories-clean__explore-overlay">
-                <h2 class="categories-clean__explore-title">Explore</h2>
-                <p class="categories-clean__explore-subtitle">Complete Building Solutions</p>
-                <p class="categories-clean__explore-description">From hardware to plywood, tiles to paints - discover our complete range of quality materials for all your construction and renovation needs.</p>
-                <a href="/collections/all" class="categories-clean__explore-btn">
-                  EXPLORE ALL CATEGORIES
-                </a>
-              </div>
-            </div>
+        <!-- Center - Plywood -->
+        <a href="/collections/plywood" class="categories-clean__explore-card categories-clean__explore-card--featured">
+          <div class="categories-clean__explore-card-image">
+            <img src="{{ 'Premium Plywood.png' | asset_url }}" alt="Premium Plywood Collection" loading="lazy">
           </div>
-        </div>
+          <div class="categories-clean__explore-card-overlay">
+            <h2 class="categories-clean__explore-featured-title">Explore</h2>
+            <p class="categories-clean__explore-featured-subtitle">Complete Building Solutions</p>
+            <span class="categories-clean__explore-featured-btn">VIEW ALL →</span>
+          </div>
+        </a>
 
-        <!-- Right Section - Category Showcase -->
-        <div class="categories-clean__banner-section categories-clean__banner-right">
-          <div class="categories-clean__cabinet-showcase">
-            <div class="categories-clean__cabinet-image">
-              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=500&fit=crop&crop=center" alt="Plywood & Materials" loading="lazy">
-            </div>
-            <div class="categories-clean__cabinet-details">
-              <h3 class="categories-clean__cabinet-title">Quality Materials</h3>
-              <p class="categories-clean__cabinet-description">Plywood, tiles & paints</p>
-            </div>
+        <!-- Right - Tiles -->
+        <a href="/collections/tiles" class="categories-clean__explore-card">
+          <div class="categories-clean__explore-card-image">
+            <img src="{{ 'Tiles images.webp' | asset_url }}" alt="Quality Tiles Collection" loading="lazy">
           </div>
-        </div>
+          <div class="categories-clean__explore-card-content">
+            <h3 class="categories-clean__explore-card-title">Quality Tiles</h3>
+            <p class="categories-clean__explore-card-desc">Flooring & Wall Solutions</p>
+          </div>
+        </a>
 
       </div>
       

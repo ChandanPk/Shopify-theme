@@ -19,8 +19,8 @@
     <a href="{{ routes.root_url }}" class="header-clean__logo">
       {%- if settings.logo != blank -%}
         {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
-        {%- assign logo_height = 35 -%}
-        {{ settings.logo | image_url: width: 160 | image_tag:
+        {%- assign logo_height = 50 -%}
+        {{ settings.logo | image_url: width: 220 | image_tag:
           class: 'header-clean__logo-image',
           alt: logo_alt,
           height: logo_height,
@@ -93,6 +93,19 @@
                   <div>
                     <span class="header-clean__dropdown-link-title">Sofa Legs</span>
                     <span class="header-clean__dropdown-link-desc">Perfect for IKEA & other brands</span>
+                  </div>
+                </a>
+                <a href="/collections/door-stiffener" class="header-clean__dropdown-link">
+                  <div class="header-clean__dropdown-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="5" y="3" width="14" height="18" rx="1"/>
+                      <line x1="9" y1="12" x2="15" y2="12"/>
+                      <circle cx="16" cy="12" r="1.5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="header-clean__dropdown-link-title">Door Stiffener</span>
+                    <span class="header-clean__dropdown-link-desc">Reinforce & stabilize doors</span>
                   </div>
                 </a>
               </div>
