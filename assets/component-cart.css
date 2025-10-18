@@ -18,11 +18,16 @@ cart-items.is-empty .title-wrapper-with-link,
 .cart__warnings {
   display: none;
   text-align: center;
-  padding: 3rem 0 1rem;
+  padding: 0;
+  margin: 0;
 }
 
 .cart__empty-text {
-  margin: 4.5rem 0 2rem;
+  margin: 0 0 2rem 0;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
 }
 
 .cart__contents > * + * {
@@ -43,11 +48,13 @@ cart-items.is-empty .title-wrapper-with-link,
 
 @media screen and (min-width: 990px) {
   .cart__warnings {
-    padding: 7rem 0 1rem;
+    padding: 0;
+    margin: 0;
   }
 
   .cart__empty-text {
-    margin: 0 0 3rem;
+    margin: 0 0 2rem;
+    font-size: 2.5rem;
   }
 }
 

@@ -179,6 +179,12 @@ class CartItems extends HTMLElement {
 
           if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
           if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
+          
+          // Update cart count in header
+          this.updateHeaderCartCount(parsedState.item_count);
+          
+          // Check for automatic discount eligibility
+          this.checkAutomaticDiscount(parsedState);
 
           this.getSectionsToRender().forEach((section) => {
             const elementToReplace =
@@ -268,6 +274,433 @@ class CartItems extends HTMLElement {
 
     cartItemElements.forEach((overlay) => overlay.classList.add('hidden'));
     cartDrawerItemElements.forEach((overlay) => overlay.classList.add('hidden'));
+  }
+
+  updateHeaderCartCount(itemCount) {
+    const cartWrapper = document.querySelector('.header-clean__cart-wrapper');
+    let cartCountElement = document.querySelector('.header-clean__cart-count');
+    
+    if (itemCount > 0) {
+      // Create cart count element if it doesn't exist
+      if (!cartCountElement) {
+        cartCountElement = document.createElement('span');
+        cartCountElement.className = 'header-clean__cart-count';
+        cartWrapper.appendChild(cartCountElement);
+      }
+      
+      // Update the count
+      cartCountElement.textContent = itemCount;
+      cartCountElement.classList.remove('header-clean__cart-count--empty');
+    } else {
+      // Remove cart count element when cart is empty
+      if (cartCountElement) {
+        cartCountElement.remove();
+      }
+    }
+  }
+
+  checkAutomaticDiscount(cartData) {
+    const DISCOUNT_THRESHOLD = 500000; // ₹5,000 in cents
+    
+    // Get banner elements
+    const discountBanner = document.getElementById('discount-banner');
+    const thresholdBanner = document.getElementById('threshold-banner');
+    
+    // Hide both banners first
+    if (discountBanner) discountBanner.style.display = 'none';
+    if (thresholdBanner) thresholdBanner.style.display = 'none';
+    
+    // Check the original total (before any discounts)
+    const originalTotal = cartData.original_total_price || cartData.total_price;
+    
+    // Check if cart total exceeds threshold
+    if (originalTotal >= DISCOUNT_THRESHOLD) {
+      // Check if automatic discount is already applied
+      const hasDiscount = cartData.discount_applications && 
+                         cartData.discount_applications.some(discount => 
+                           discount.type === 'automatic' ||
+                           discount.title.includes('30%') ||
+                           discount.value_type === 'percentage'
+                         );
+      
+      if (hasDiscount) {
+        // Discount is already applied, don't show banner
+        console.log('Discount already applied, hiding banner');
+      } else {
+        // Show discount banner
+        if (discountBanner) {
+          discountBanner.style.display = 'block';
+          // Add entrance animation
+          discountBanner.style.opacity = '0';
+          discountBanner.style.transform = 'translateY(-20px)';
+          setTimeout(() => {
+            discountBanner.style.transition = 'all 0.5s ease';
+            discountBanner.style.opacity = '1';
+            discountBanner.style.transform = 'translateY(0)';
+          }, 100);
+        }
+      }
+    } else {
+      // Check if there's a discount applied but total is now below threshold
+      const hasDiscount = cartData.discount_applications && 
+                         cartData.discount_applications.some(discount => 
+                           discount.type === 'automatic' ||
+                           discount.title.includes('30%') ||
+                           discount.value_type === 'percentage'
+                         );
+      
+      if (hasDiscount) {
+        // Discount is applied but total is below threshold - force cart refresh
+        console.log('Discount applied but total below threshold, refreshing cart...');
+        
+        // Show a temporary message
+        this.showTemporaryMessage('Updating cart to remove discount...');
+        
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+        return;
+      }
+      
+      // Show threshold banner with progress
+      if (thresholdBanner) {
+        thresholdBanner.style.display = 'block';
+        
+        // Update progress based on original total
+        const currentTotal = Math.round(originalTotal / 100);
+        const remaining = 5000 - currentTotal;
+        const progress = Math.min((currentTotal / 5000) * 100, 100);
+        
+        // Update elements
+        const remainingAmount = document.getElementById('remaining-amount');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        
+        if (remainingAmount) remainingAmount.textContent = `₹${remaining}`;
+        if (progressFill) progressFill.style.width = `${progress}%`;
+        if (progressText) progressText.textContent = `${Math.round(progress)}% Complete`;
+        
+        // Add entrance animation
+        thresholdBanner.style.opacity = '0';
+        thresholdBanner.style.transform = 'translateY(-20px)';
+        setTimeout(() => {
+          thresholdBanner.style.transition = 'all 0.5s ease';
+          thresholdBanner.style.opacity = '1';
+          thresholdBanner.style.transform = 'translateY(0)';
+        }, 100);
+      }
+    }
+  }
+
+  applyAutomaticDiscount(discountCode) {
+    const body = JSON.stringify({ discount_code: discountCode });
+    
+    fetch('/cart/update.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: body
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.status) {
+        console.log('Discount applied successfully');
+        this.showDiscountNotification('30% discount applied! You saved ₹' + 
+          Math.round((data.total_price - data.original_total_price) / 100));
+        // Refresh cart to show updated totals
+        this.refreshCart();
+      } else {
+        console.log('Failed to apply discount:', data.description);
+      }
+    })
+    .catch(error => {
+      console.error('Error applying discount:', error);
+    });
+  }
+
+  removeAutomaticDiscount(discountCode) {
+    // Remove discount by updating cart without the discount code
+    fetch('/cart/update.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ discount_code: '' })
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log('Discount removed');
+      this.refreshCart();
+    })
+    .catch(error => {
+      console.error('Error removing discount:', error);
+    });
+  }
+
+  showDiscountNotification(message) {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = 'discount-notification';
+    notification.innerHTML = `
+      <div class="discount-notification__content">
+        <span class="discount-notification__icon">🎉</span>
+        <span class="discount-notification__message">${message}</span>
+        <button class="discount-notification__close" onclick="this.parentElement.parentElement.remove()">×</button>
+      </div>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+      z-index: 1000;
+      animation: slideInRight 0.3s ease-out;
+    `;
+    
+    // Add animation keyframes
+    if (!document.querySelector('#discount-notification-styles')) {
+      const style = document.createElement('style');
+      style.id = 'discount-notification-styles';
+      style.textContent = `
+        @keyframes slideInRight {
+          from { transform: translateX(100%); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        .discount-notification__content {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        .discount-notification__icon {
+          font-size: 1.2rem;
+        }
+        .discount-notification__close {
+          background: none;
+          border: none;
+          color: white;
+          font-size: 1.5rem;
+          cursor: pointer;
+          margin-left: 0.5rem;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    
+    document.body.appendChild(notification);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+      if (notification.parentElement) {
+        notification.remove();
+      }
+    }, 5000);
+  }
+
+  refreshCart() {
+    // Refresh the cart page to show updated totals
+    window.location.reload();
+  }
+
+  showAutomaticDiscountNotification() {
+    const notification = document.createElement('div');
+    notification.className = 'discount-notification';
+    notification.innerHTML = `
+      <div class="discount-notification__content">
+        <span class="discount-notification__icon">🎉</span>
+        <div class="discount-notification__message">
+          <strong>30% Discount Applied!</strong><br>
+          Automatically applied at checkout
+        </div>
+        <button class="discount-notification__close" onclick="this.parentElement.parentElement.remove()">×</button>
+      </div>
+    `;
+    
+    notification.style.cssText = `
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+      z-index: 1000;
+      animation: slideInRight 0.3s ease-out;
+      max-width: 300px;
+    `;
+    
+    this.addNotificationStyles();
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      if (notification.parentElement) {
+        notification.remove();
+      }
+    }, 6000);
+  }
+
+  showDiscountAppliedNotification(cartData) {
+    const savings = cartData.total_discount || 0;
+    const notification = document.createElement('div');
+    notification.className = 'discount-notification';
+    notification.innerHTML = `
+      <div class="discount-notification__content">
+        <span class="discount-notification__icon">✅</span>
+        <div class="discount-notification__message">
+          <strong>30% Discount Applied!</strong><br>
+          You saved ₹${Math.round(savings / 100)}
+        </div>
+        <button class="discount-notification__close" onclick="this.parentElement.parentElement.remove()">×</button>
+      </div>
+    `;
+    
+    notification.style.cssText = `
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+      z-index: 1000;
+      animation: slideInRight 0.3s ease-out;
+      max-width: 300px;
+    `;
+    
+    this.addNotificationStyles();
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      if (notification.parentElement) {
+        notification.remove();
+      }
+    }, 5000);
+  }
+
+  showThresholdNotification(cartData) {
+    const currentTotal = Math.round(cartData.total_price / 100);
+    const remaining = 5000 - currentTotal;
+    
+    if (remaining > 0) {
+      const notification = document.createElement('div');
+      notification.className = 'discount-notification';
+      notification.innerHTML = `
+        <div class="discount-notification__content">
+          <span class="discount-notification__icon">💰</span>
+          <div class="discount-notification__message">
+            <strong>Get 30% Off!</strong><br>
+            Add ₹${remaining} more to unlock discount
+          </div>
+          <button class="discount-notification__close" onclick="this.parentElement.parentElement.remove()">×</button>
+        </div>
+      `;
+      
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        z-index: 1000;
+        animation: slideInRight 0.3s ease-out;
+        max-width: 300px;
+      `;
+      
+      this.addNotificationStyles();
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.remove();
+        }
+      }, 6000);
+    }
+  }
+
+  addNotificationStyles() {
+    if (!document.querySelector('#discount-notification-styles')) {
+      const style = document.createElement('style');
+      style.id = 'discount-notification-styles';
+      style.textContent = `
+        @keyframes slideInRight {
+          from { transform: translateX(100%); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        .discount-notification__content {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        .discount-notification__icon {
+          font-size: 1.2rem;
+          flex-shrink: 0;
+        }
+        .discount-notification__message {
+          flex: 1;
+          line-height: 1.3;
+        }
+        .discount-notification__close {
+          background: none;
+          border: none;
+          color: inherit;
+          font-size: 1.5rem;
+          cursor: pointer;
+          margin-left: 0.5rem;
+          flex-shrink: 0;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  }
+
+  showTemporaryMessage(message) {
+    // Remove any existing temporary message
+    const existingMessage = document.getElementById('temp-message');
+    if (existingMessage) {
+      existingMessage.remove();
+    }
+    
+    const messageElement = document.createElement('div');
+    messageElement.id = 'temp-message';
+    messageElement.innerHTML = `
+      <div style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        z-index: 10000;
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      ">
+        ${message}
+      </div>
+    `;
+    
+    document.body.appendChild(messageElement);
+    
+    // Auto remove after 2 seconds
+    setTimeout(() => {
+      if (messageElement.parentElement) {
+        messageElement.remove();
+      }
+    }, 2000);
   }
 }
 
