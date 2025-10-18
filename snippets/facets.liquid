@@ -110,6 +110,11 @@
             <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
             {%- for filter in results.filters -%}
+              {%- comment -%} Skip Availability filter - only show Price {%- endcomment -%}
+              {%- if filter.label == 'Availability' or filter.param_name == 'filter.v.availability' -%}
+                {%- continue -%}
+              {%- endif -%}
+              
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
