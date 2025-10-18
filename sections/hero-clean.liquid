@@ -16,10 +16,6 @@
           <a href="{{ section.settings.button_1_link | default: '/collections/handles' }}" class="hero-clean__btn hero-clean__btn--primary">
             {{ section.settings.button_1_text | default: 'EXPLORE HANDLES' }}
           </a>
-          
-          <a href="{{ section.settings.button_2_link | default: '/pages/plywood-quote' }}" class="hero-clean__btn hero-clean__btn--secondary">
-            {{ section.settings.button_2_text | default: 'REQUEST QUOTE' }}
-          </a>
         </div>
 
         {%- if section.settings.show_stats -%}
@@ -89,17 +85,6 @@
       "type": "url",
       "id": "button_1_link",
       "label": "Button 1 Link"
-    },
-    {
-      "type": "text",
-      "id": "button_2_text",
-      "label": "Button 2 Text",
-      "default": "VIEW CATALOG"
-    },
-    {
-      "type": "url",
-      "id": "button_2_link",
-      "label": "Button 2 Link"
     },
     {
       "type": "header",
@@ -183,7 +168,6 @@
         "subtitle": "Premium Hardware Solutions",
         "description": "<p>Knobs, cabinet handles, concealed handles, and main door handles crafted from SS 304, Zinc Alloy, and Aluminum. Complete in-house production with superior Red & Red core.</p>",
         "button_1_text": "EXPLORE HANDLES",
-        "button_2_text": "REQUEST QUOTE",
         "show_stats": true,
         "stat_1_number": "25+",
         "stat_1_label": "Years Experience",

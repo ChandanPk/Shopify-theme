@@ -1,0 +1,65 @@
+/* Enhanced Collection Layout Styles */
+.enhanced-collection-layout {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.enhanced-collection-layout__container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.enhanced-collection-layout__filters {
+  background: white;
+  border-right: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.enhanced-collection-layout__content {
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Responsive Layout */
+@media (max-width: 1024px) {
+  .enhanced-collection-layout__container {
+    grid-template-columns: 1fr;
+  }
+  
+  .enhanced-collection-layout__filters {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+/* Smooth scrolling for filter sidebar */
+.enhanced-collection-layout__filters {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.enhanced-collection-layout__filters::-webkit-scrollbar {
+  width: 6px;
+}
+
+.enhanced-collection-layout__filters::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.enhanced-collection-layout__filters::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.enhanced-collection-layout__filters::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

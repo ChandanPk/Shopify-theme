@@ -1,0 +1,6 @@
+-->in the navbar there should be automatically filters option like below 500
+-->if the cart value is more than 5000 rs then free delivery
+-->add to cart page
+-->checkout pages
+-->orders page
+-->

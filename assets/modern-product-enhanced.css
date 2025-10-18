@@ -62,7 +62,9 @@
   transition: opacity 0.3s ease;
 }
 
-.modern-product__color-input:checked + .modern-product__color-swatch .modern-product__color-check {
+.modern-product__color-input:checked
+  + .modern-product__color-swatch
+  .modern-product__color-check {
   opacity: 1;
 }
 
@@ -393,31 +395,31 @@
     gap: 12px;
     padding: 16px;
   }
-  
+
   .modern-product__color-swatches {
     gap: 8px;
   }
-  
+
   .modern-product__color-swatch {
     width: 36px;
     height: 36px;
   }
-  
+
   .modern-product__size-options {
     gap: 6px;
   }
-  
+
   .modern-product__size-button {
     padding: 10px 12px;
     font-size: 13px;
     min-width: 44px;
   }
-  
+
   .modern-product__price-current,
   .modern-product__price-sale {
     font-size: 24px;
   }
-  
+
   .modern-product__price-regular {
     font-size: 18px;
   }

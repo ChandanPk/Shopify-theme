@@ -1,0 +1,122 @@
+/* Collection Layout Styles */
+.main-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Force grid layout for collection pages */
+body:has(.enhanced-paint-filters) .main-content,
+body:has(.enhanced-paint-filters) #MainContent {
+  display: grid !important;
+  grid-template-columns: 280px 1fr !important;
+}
+
+.shopify-section:has(.enhanced-paint-filters) {
+  background: white;
+  border-right: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.shopify-section:has(.enhanced-paint-products) {
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Ensure sections are side by side */
+.section-paint-category-filters + .section-paint-category-products {
+  display: contents;
+}
+
+.section-paint-category-filters {
+  grid-column: 1;
+}
+
+.section-paint-category-products {
+  grid-column: 2;
+}
+
+/* Alternative approach using CSS Grid on body */
+body:has(.enhanced-paint-filters) .main-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* Responsive Layout */
+@media (max-width: 1024px) {
+  .shopify-section:has(.enhanced-paint-filters) + .shopify-section:has(.enhanced-paint-products),
+  body:has(.enhanced-paint-filters) .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .shopify-section:has(.enhanced-paint-filters) {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+/* Smooth scrolling for filter sidebar */
+.shopify-section:has(.enhanced-paint-filters) {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.shopify-section:has(.enhanced-paint-filters)::-webkit-scrollbar {
+  width: 6px;
+}
+
+.shopify-section:has(.enhanced-paint-filters)::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.shopify-section:has(.enhanced-paint-filters)::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.shopify-section:has(.enhanced-paint-filters)::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+/* Force pr
+oper layout structure */
+.template-collection .main-content,
+.template-collection #MainContent {
+  display: grid !important;
+  grid-template-columns: 280px 1fr !important;
+  gap: 0 !important;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+}
+
+/* Ensure sections take full width in their grid areas */
+.template-collection .section-paint-category-filters {
+  width: 280px;
+  max-width: 280px;
+}
+
+.template-collection .section-paint-category-products {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Fix for Shopify's default layout */
+.template-collection .shopify-section {
+  width: 100%;
+}
+
+.template-collection .shopify-section:first-child {
+  grid-column: 1;
+}
+
+.template-collection .shopify-section:last-child {
+  grid-column: 2;
+}

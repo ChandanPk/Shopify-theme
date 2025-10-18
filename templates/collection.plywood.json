@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "plywood-filters": {
+      "type": "plywood-filters",
+      "settings": {
+        "show_product_count": true
+      }
+    },
+    "enhanced-products": {
+      "type": "paint-category-products",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "columns_tablet": "2",
+        "columns_mobile": "1",
+        "show_vendor": true,
+        "show_price": true,
+        "show_rating": true,
+        "show_warranty": false,
+        "show_features": true,
+        "show_sizes": true,
+        "enable_quick_view": true,
+        "enable_wishlist": true,
+        "enable_compare": true,
+        "quick_add": "none"
+      }
+    }
+  },
+  "order": [
+    "plywood-filters",
+    "enhanced-products"
+  ]
+}

@@ -1,0 +1,355 @@
+{{ 'enhanced-paint-filters.css' | asset_url | stylesheet_tag }}
+{{ 'collection-layout.css' | asset_url | stylesheet_tag }}
+
+<div class="enhanced-paint-filters">
+  <div class="enhanced-paint-filters__container">
+    
+    <!-- Mobile Filter Toggle -->
+    <div class="enhanced-paint-filters__mobile-toggle">
+      <button class="enhanced-paint-filters__toggle-btn" onclick="toggleMobileFilters()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+          <line x1="1" y1="14" x2="7" y2="14"></line>
+          <line x1="9" y1="8" x2="15" y2="8"></line>
+          <line x1="17" y1="16" x2="23" y2="16"></line>
+        </svg>
+        Filters & Sort
+        <span class="enhanced-paint-filters__active-count" id="activeFiltersCount">0</span>
+      </button>
+    </div>
+
+    <!-- Filter Sidebar -->
+    <div class="enhanced-paint-filters__sidebar" id="filterSidebar">
+      <div class="enhanced-paint-filters__header">
+        <h3>Filters</h3>
+        <button class="enhanced-paint-filters__clear-all" onclick="clearAllFilters()">
+          Clear All
+        </button>
+        <button class="enhanced-paint-filters__close-mobile" onclick="toggleMobileFilters()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Active Filters -->
+      <div class="enhanced-paint-filters__active" id="activeFilters" style="display: none;">
+        <h4>Active Filters:</h4>
+        <div class="enhanced-paint-filters__active-list" id="activeFiltersList"></div>
+      </div>
+
+      <!-- Price Range Filter -->
+      <div class="enhanced-paint-filters__group expanded">
+        <h4 class="enhanced-paint-filters__group-title">
+          Price Range
+          <button class="enhanced-paint-filters__toggle" onclick="toggleFilterGroup(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+        </h4>
+        <div class="enhanced-paint-filters__group-content" style="display: block;">
+          <div class="enhanced-paint-filters__price-range">
+            <div class="enhanced-paint-filters__price-inputs">
+              <div class="enhanced-paint-filters__price-input">
+                <label>Min</label>
+                <span class="enhanced-paint-filters__currency">₹</span>
+                <input type="number" id="priceMin" min="0" max="10000" value="0" readonly>
+              </div>
+              <div class="enhanced-paint-filters__price-input">
+                <label>Max</label>
+                <span class="enhanced-paint-filters__currency">₹</span>
+                <input type="number" id="priceMax" min="0" max="10000" value="10000" readonly>
+              </div>
+            </div>
+            <div class="enhanced-paint-filters__slider-container">
+              <div class="enhanced-paint-filters__slider-track">
+                <div class="enhanced-paint-filters__slider-range" id="sliderRange"></div>
+              </div>
+              <input type="range" id="sliderMin" min="0" max="10000" value="0" step="100" class="enhanced-paint-filters__slider enhanced-paint-filters__slider--min">
+              <input type="range" id="sliderMax" min="0" max="10000" value="10000" step="100" class="enhanced-paint-filters__slider enhanced-paint-filters__slider--max">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Type Filter (Handles, Knobs, Hooks) -->
+      <div class="enhanced-paint-filters__group expanded">
+        <h4 class="enhanced-paint-filters__group-title">
+          Product Type
+          <button class="enhanced-paint-filters__toggle" onclick="toggleFilterGroup(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+        </h4>
+        <div class="enhanced-paint-filters__group-content" style="display: block;">
+          <div class="enhanced-paint-filters__options">
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="type" value="handles" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Handles
+              <span class="enhanced-paint-filters__count">(45)</span>
+            </label>
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="type" value="knobs" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Knobs
+              <span class="enhanced-paint-filters__count">(32)</span>
+            </label>
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="type" value="hooks" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Hooks
+              <span class="enhanced-paint-filters__count">(18)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size Filter -->
+      <div class="enhanced-paint-filters__group expanded">
+        <h4 class="enhanced-paint-filters__group-title">
+          Size
+          <button class="enhanced-paint-filters__toggle" onclick="toggleFilterGroup(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+        </h4>
+        <div class="enhanced-paint-filters__group-content" style="display: block;">
+          <div class="enhanced-paint-filters__options">
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="size" value="small" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Small (50-100mm)
+              <span class="enhanced-paint-filters__count">(25)</span>
+            </label>
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="size" value="medium" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Medium (100-200mm)
+              <span class="enhanced-paint-filters__count">(38)</span>
+            </label>
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="size" value="large" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Large (200mm+)
+              <span class="enhanced-paint-filters__count">(22)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Availability Filter -->
+      <div class="enhanced-paint-filters__group">
+        <h4 class="enhanced-paint-filters__group-title">
+          Availability
+          <button class="enhanced-paint-filters__toggle" onclick="toggleFilterGroup(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+        </h4>
+        <div class="enhanced-paint-filters__group-content">
+          <div class="enhanced-paint-filters__options">
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="availability" value="in-stock" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              In Stock
+              <span class="enhanced-paint-filters__count">(89)</span>
+            </label>
+            <label class="enhanced-paint-filters__option">
+              <input type="checkbox" name="availability" value="out-of-stock" onchange="updateFilters()">
+              <span class="enhanced-paint-filters__checkmark"></span>
+              Out of Stock
+              <span class="enhanced-paint-filters__count">(6)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Filter Overlay for Mobile -->
+    <div class="enhanced-paint-filters__overlay" id="filterOverlay" onclick="toggleMobileFilters()"></div>
+  </div>
+</div>
+
+<script>
+// Price Range Slider Functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const sliderMin = document.getElementById('sliderMin');
+  const sliderMax = document.getElementById('sliderMax');
+  const priceMin = document.getElementById('priceMin');
+  const priceMax = document.getElementById('priceMax');
+  const sliderRange = document.getElementById('sliderRange');
+
+  function updateSlider() {
+    const minVal = parseInt(sliderMin.value);
+    const maxVal = parseInt(sliderMax.value);
+    
+    if (minVal >= maxVal) {
+      if (this === sliderMin) {
+        sliderMax.value = minVal + 100;
+      } else {
+        sliderMin.value = maxVal - 100;
+      }
+    }
+    
+    priceMin.value = sliderMin.value;
+    priceMax.value = sliderMax.value;
+    
+    const minPercent = (sliderMin.value / sliderMin.max) * 100;
+    const maxPercent = (sliderMax.value / sliderMax.max) * 100;
+    
+    sliderRange.style.left = minPercent + '%';
+    sliderRange.style.width = (maxPercent - minPercent) + '%';
+    
+    updateFilters();
+  }
+
+  sliderMin.addEventListener('input', updateSlider);
+  sliderMax.addEventListener('input', updateSlider);
+  
+  // Initialize slider
+  updateSlider();
+});
+
+// Filter Functions
+function toggleMobileFilters() {
+  const sidebar = document.getElementById('filterSidebar');
+  const overlay = document.getElementById('filterOverlay');
+  const body = document.body;
+  
+  sidebar.classList.toggle('active');
+  overlay.classList.toggle('active');
+  body.classList.toggle('filters-open');
+}
+
+function toggleFilterGroup(button) {
+  const group = button.closest('.enhanced-paint-filters__group');
+  const content = group.querySelector('.enhanced-paint-filters__group-content');
+  const icon = button.querySelector('svg');
+  
+  group.classList.toggle('expanded');
+  
+  if (group.classList.contains('expanded')) {
+    content.style.display = 'block';
+    icon.style.transform = 'rotate(180deg)';
+  } else {
+    content.style.display = 'none';
+    icon.style.transform = 'rotate(0deg)';
+  }
+}
+
+function updateFilters() {
+  const activeFilters = [];
+  const checkboxes = document.querySelectorAll('.enhanced-paint-filters__options input[type="checkbox"]:checked');
+  
+  checkboxes.forEach(checkbox => {
+    activeFilters.push({
+      type: checkbox.name,
+      value: checkbox.value,
+      label: checkbox.closest('label').textContent.trim().split('(')[0].trim()
+    });
+  });
+  
+  // Add price range if not default
+  const minPrice = document.getElementById('priceMin').value;
+  const maxPrice = document.getElementById('priceMax').value;
+  if (minPrice > 0 || maxPrice < 10000) {
+    activeFilters.push({
+      type: 'price',
+      value: `${minPrice}-${maxPrice}`,
+      label: `₹${minPrice} - ₹${maxPrice}`
+    });
+  }
+  
+  updateActiveFiltersDisplay(activeFilters);
+  updateActiveFiltersCount(activeFilters.length);
+  
+  console.log('Active filters:', activeFilters);
+}
+
+function updateActiveFiltersDisplay(filters) {
+  const activeFiltersContainer = document.getElementById('activeFilters');
+  const activeFiltersList = document.getElementById('activeFiltersList');
+  
+  if (filters.length === 0) {
+    activeFiltersContainer.style.display = 'none';
+    return;
+  }
+  
+  activeFiltersContainer.style.display = 'block';
+  activeFiltersList.innerHTML = filters.map(filter => `
+    <span class="enhanced-paint-filters__active-tag">
+      ${filter.label}
+      <button onclick="removeFilter('${filter.type}', '${filter.value}')">×</button>
+    </span>
+  `).join('');
+}
+
+function updateActiveFiltersCount(count) {
+  const countElement = document.getElementById('activeFiltersCount');
+  countElement.textContent = count;
+  countElement.style.display = count > 0 ? 'inline' : 'none';
+}
+
+function removeFilter(type, value) {
+  if (type === 'price') {
+    document.getElementById('sliderMin').value = 0;
+    document.getElementById('sliderMax').value = 10000;
+    document.getElementById('priceMin').value = 0;
+    document.getElementById('priceMax').value = 10000;
+    document.getElementById('sliderRange').style.left = '0%';
+    document.getElementById('sliderRange').style.width = '100%';
+  } else {
+    const checkbox = document.querySelector(`input[name="${type}"][value="${value}"]`);
+    if (checkbox) checkbox.checked = false;
+  }
+  updateFilters();
+}
+
+function clearAllFilters() {
+  // Clear all checkboxes
+  document.querySelectorAll('.enhanced-paint-filters__options input[type="checkbox"]').forEach(checkbox => {
+    checkbox.checked = false;
+  });
+  
+  // Reset price range
+  document.getElementById('sliderMin').value = 0;
+  document.getElementById('sliderMax').value = 10000;
+  document.getElementById('priceMin').value = 0;
+  document.getElementById('priceMax').value = 10000;
+  document.getElementById('sliderRange').style.left = '0%';
+  document.getElementById('sliderRange').style.width = '100%';
+  
+  updateFilters();
+}
+</script>
+
+{% schema %}
+{
+  "name": "Handles Filters",
+  "class": "section-handles-filters",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Filter Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "default": true,
+      "label": "Show product count for each filter"
+    }
+  ]
+}
+{% endschema %}

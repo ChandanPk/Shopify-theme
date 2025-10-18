@@ -1,0 +1,110 @@
+{{ 'enhanced-collection-layout.css' | asset_url | stylesheet_tag }}
+
+<div class="enhanced-collection-layout">
+  <div class="enhanced-collection-layout__container">
+    
+    <!-- Filters Sidebar -->
+    <aside class="enhanced-collection-layout__filters">
+      {% section 'enhanced-universal-filters' %}
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="enhanced-collection-layout__content">
+      {% section 'enhanced-paint-products' %}
+    </main>
+    
+  </div>
+</div>
+
+<script>
+// Enhanced Collection Layout JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+  // Handle filter changes and update products
+  function handleFilterChange() {
+    const activeFilters = getActiveFilters();
+    updateProductGrid(activeFilters);
+  }
+  
+  function getActiveFilters() {
+    const filters = {};
+    
+    // Get price range
+    const minPrice = document.getElementById('priceMin')?.value;
+    const maxPrice = document.getElementById('priceMax')?.value;
+    if (minPrice || maxPrice) {
+      filters.price = { min: minPrice, max: maxPrice };
+    }
+    
+    // Get checkbox filters
+    const checkboxes = document.querySelectorAll('.enhanced-paint-filters__options input[type="checkbox"]:checked');
+    checkboxes.forEach(checkbox => {
+      const filterType = checkbox.name;
+      if (!filters[filterType]) {
+        filters[filterType] = [];
+      }
+      filters[filterType].push(checkbox.value);
+    });
+    
+    return filters;
+  }
+  
+  function updateProductGrid(filters) {
+    // Build URL with filters
+    const url = new URL(window.location);
+    
+    // Clear existing filter params
+    url.searchParams.delete('filter.v.price.gte');
+    url.searchParams.delete('filter.v.price.lte');
+    url.searchParams.delete('filter.p.vendor');
+    url.searchParams.delete('filter.p.product_type');
+    
+    // Add new filter params
+    if (filters.price) {
+      if (filters.price.min > 0) {
+        url.searchParams.set('filter.v.price.gte', filters.price.min);
+      }
+      if (filters.price.max < 10000) {
+        url.searchParams.set('filter.v.price.lte', filters.price.max);
+      }
+    }
+    
+    if (filters.brand && filters.brand.length > 0) {
+      url.searchParams.set('filter.p.vendor', filters.brand.join(','));
+    }
+    
+    if (filters.type && filters.type.length > 0) {
+      url.searchParams.set('filter.p.product_type', filters.type.join(','));
+    }
+    
+    // Update URL without page reload for better UX
+    history.pushState(null, '', url.toString());
+    
+    // In a real implementation, you would make an AJAX call here
+    // For now, we'll just reload the page
+    setTimeout(() => {
+      window.location.href = url.toString();
+    }, 300);
+  }
+  
+  // Debounce filter updates
+  let filterTimeout;
+  function debounceFilterUpdate() {
+    clearTimeout(filterTimeout);
+    filterTimeout = setTimeout(handleFilterChange, 500);
+  }
+  
+  // Listen for filter changes
+  document.addEventListener('change', function(e) {
+    if (e.target.matches('.enhanced-paint-filters__options input[type="checkbox"]')) {
+      debounceFilterUpdate();
+    }
+  });
+  
+  // Listen for price range changes
+  document.addEventListener('input', function(e) {
+    if (e.target.matches('#sliderMin, #sliderMax')) {
+      debounceFilterUpdate();
+    }
+  });
+});
+</script>
