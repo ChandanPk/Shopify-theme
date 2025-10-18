@@ -302,12 +302,12 @@ class CartItems extends HTMLElement {
   checkAutomaticDiscount(cartData) {
     const DISCOUNT_THRESHOLD = 500000; // ₹5,000 in cents
     
-    // Get banner elements
-    const discountBanner = document.getElementById('discount-banner');
+    // Get elements
+    const customDiscountLine = document.getElementById('custom-discount-line');
     const thresholdBanner = document.getElementById('threshold-banner');
     
-    // Hide both banners first
-    if (discountBanner) discountBanner.style.display = 'none';
+    // Hide elements first
+    if (customDiscountLine) customDiscountLine.style.display = 'none';
     if (thresholdBanner) thresholdBanner.style.display = 'none';
     
     // Check the original total (before any discounts)
@@ -324,20 +324,14 @@ class CartItems extends HTMLElement {
                          );
       
       if (hasDiscount) {
-        // Discount is already applied, don't show banner
-        console.log('Discount already applied, hiding banner');
+        // Discount is already applied, show the line item
+        if (customDiscountLine) {
+          customDiscountLine.style.display = 'block';
+        }
       } else {
-        // Show discount banner
-        if (discountBanner) {
-          discountBanner.style.display = 'block';
-          // Add entrance animation
-          discountBanner.style.opacity = '0';
-          discountBanner.style.transform = 'translateY(-20px)';
-          setTimeout(() => {
-            discountBanner.style.transition = 'all 0.5s ease';
-            discountBanner.style.opacity = '1';
-            discountBanner.style.transform = 'translateY(0)';
-          }, 100);
+        // Show discount line item
+        if (customDiscountLine) {
+          customDiscountLine.style.display = 'block';
         }
       }
     } else {

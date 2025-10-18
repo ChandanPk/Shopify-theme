@@ -15,6 +15,73 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* Discount Banner Styles */
+  .discount-banner {
+    margin-bottom: 2rem;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, #e53e3e 0%, #dd6b20 50%, #f56500 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(229, 62, 62, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .discount-banner__content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .discount-banner__icon {
+    color: white;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .discount-banner__text {
+    color: white;
+    flex: 1;
+  }
+
+  .discount-banner__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .discount-banner__amount {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    color: white;
+    opacity: 0.95;
+  }
+
+  /* Mobile Responsive */
+  @media screen and (max-width: 768px) {
+    .discount-banner {
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .discount-banner__content {
+      gap: 0.75rem;
+    }
+    
+    .discount-banner__title {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .discount-banner__amount {
+      font-size: 0.9rem;
+    }
+  }
 {%- endstyle -%}
 
 <div
@@ -44,6 +111,21 @@
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
+                <!-- Discount Banner -->
+                <div class="discount-banner" id="custom-discount-line" style="display: none;">
+                  <div class="discount-banner__content">
+                    <div class="discount-banner__icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
+                      </svg>
+                    </div>
+                    <div class="discount-banner__text">
+                      <div class="discount-banner__title">30% Off Orders Over ₹5,000</div>
+                      <div class="discount-banner__amount">(-Rs. 1,680.00)</div>
+                    </div>
+                  </div>
+                </div>
+
                 <div>
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">

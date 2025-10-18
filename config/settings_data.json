@@ -177,6 +177,9 @@
       "show_cart_note": false,
       "cart_drawer_collection": "",
       "cart_color_scheme": "scheme-1",
+      "whatsapp_enabled": true,
+      "whatsapp_number": "918762055151",
+      "whatsapp_message": "Hello! I'm interested in your products.",
       "sections": {
         "main-password-header": {
           "type": "main-password-header",

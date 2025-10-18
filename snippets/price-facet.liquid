@@ -1,45 +1,239 @@
-<span class="field-currency">{{ cart.currency.symbol }}</span>
+{%- liquid
+  assign range_max_str = filter.range_max | money_without_currency | remove: ','
+  assign min_value_str = filter.min_value.value | default: 0 | money_without_currency | remove: ','
+  assign max_value_str = filter.max_value.value | default: filter.range_max | money_without_currency | remove: ','
+-%}
 
-<div class="field">
-  <input
-    class="field__input"
-    name="{{ filter.min_value.param_name }}"
-    id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
-    {%- if filter.min_value.value -%}
-      value="{{ filter.min_value.value | money_without_currency }}"
-    {%- endif -%}
-    type="text"
-    inputmode="decimal"
-    placeholder="0"
-    data-pattern="\d| |,|\."
-    data-min="0"
-    data-max="{{ filter.range_max | money_without_currency }}"
-  >
-  <label class="field__label" for="{{ id_prefix }}{{ filter.label | escape }}-GTE">
-    {{- 'products.facets.from' | t -}}
-  </label>
+<div class="price-slider" data-prefix="{{ id_prefix }}">
+  <!-- Hidden inputs that facets.js reads -->
+  <input type="hidden"
+         name="{{ filter.min_value.param_name }}"
+         id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
+         value="{{ min_value_str }}">
+  <input type="hidden"
+         name="{{ filter.max_value.param_name }}"
+         id="{{ id_prefix }}{{ filter.label | escape }}-LTE"
+         value="{{ max_value_str }}">
+
+  <!-- Slider label -->
+  <div class="price-slider__labels">
+    <span class="price-slider__label">{{ 'products.facets.from' | t }}</span>
+    <span class="price-slider__value price-slider__value--min">
+      {{ cart.currency.symbol }}<span data-role="min-display">{{ min_value_str }}</span>
+    </span>
+    <span class="price-slider__sep">–</span>
+    <span class="price-slider__label">{{ 'products.facets.to' | t }}</span>
+    <span class="price-slider__value price-slider__value--max">
+      {{ cart.currency.symbol }}<span data-role="max-display">{{ max_value_str }}</span>
+    </span>
+  </div>
+
+  <!-- Dual range slider (two inputs) -->
+  <div class="price-slider__ranges">
+    <input type="range"
+           class="price-slider__range price-slider__range--min"
+           min="0"
+           max="{{ range_max_str }}"
+           step="1"
+           value="{{ min_value_str }}"
+           data-target-min-id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
+           data-target-max-id="{{ id_prefix }}{{ filter.label | escape }}-LTE">
+    <input type="range"
+           class="price-slider__range price-slider__range--max"
+           min="0"
+           max="{{ range_max_str }}"
+           step="1"
+           value="{{ max_value_str }}"
+           data-target-min-id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
+           data-target-max-id="{{ id_prefix }}{{ filter.label | escape }}-LTE">
+    <div class="price-slider__track">
+      <div class="price-slider__range-highlight" data-role="track"></div>
+    </div>
+  </div>
 </div>
 
-{%- if filter_type != 'vertical' -%}
-  <span class="field-currency">{{ cart.currency.symbol }}</span>
-{%- endif -%}
+{% stylesheet %}
+  .price-slider { 
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; 
+    padding: 1rem 0.5rem;
+  }
+  .price-slider__labels { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    gap: 0.5rem; 
+    font-size: 0.875rem;
+  }
+  .price-slider__label { 
+    color: #666; 
+    font-weight: 500;
+  }
+  .price-slider__value { 
+    font-weight: 700; 
+    color: #FFA500;
+    font-size: 0.95rem;
+  }
+  .price-slider__sep { 
+    color: #ccc; 
+    margin: 0 0.25rem;
+  }
+  .price-slider__ranges {
+    position: relative;
+    height: 44px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+  }
+  .price-slider__range {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 44px;
+    background: transparent;
+    margin: 0;
+    outline: none;
+  }
+  .price-slider__range--min {
+    z-index: 2;
+  }
+  .price-slider__range--max {
+    z-index: 3;
+  }
+  .price-slider__range::-webkit-slider-thumb {
+    pointer-events: all;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FFA500;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18), 0 0 0 2px rgba(255,165,0,0.18);
+    -webkit-appearance: none;
+    cursor: grab;
+    transition: all 0.2s ease;
+  }
+  .price-slider__range:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.12);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22), 0 0 0 3px rgba(255,165,0,0.32);
+  }
+  .price-slider__range::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.22), 0 0 0 3px rgba(255,165,0,0.28);
+  }
+  .price-slider__range::-moz-range-thumb {
+    pointer-events: all;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FFA500;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    cursor: grab;
+  }
+  .price-slider__range::-webkit-slider-runnable-track { 
+    height: 6px; 
+    background: transparent;
+  }
+  .price-slider__range::-moz-range-track { 
+    height: 6px; 
+    background: transparent;
+  }
+  .price-slider__track { 
+    position: absolute; 
+    left: 0; 
+    right: 0; 
+    top: 50%; 
+    height: 6px; 
+    transform: translateY(-50%); 
+    background: #e8e8e8; 
+    border-radius: 999px; 
+    z-index: 1;
+  }
+  .price-slider__range-highlight { 
+    position: absolute; 
+    height: 100%; 
+    background: linear-gradient(90deg, #FFD700, #FFA500); 
+    border-radius: 999px;
+    transition: all 0.15s ease; 
+    left: 0; 
+    right: 0; 
+  }
+{% endstylesheet %}
 
-<div class="field">
-  <input
-    class="field__input"
-    name="{{ filter.max_value.param_name }}"
-    id="{{ id_prefix }}{{ filter.label | escape }}-LTE"
-    {%- if filter.max_value.value -%}
-      value="{{ filter.max_value.value | money_without_currency }}"
-    {%- endif -%}
-    type="text"
-    inputmode="decimal"
-    placeholder="{{ filter.range_max | money_without_currency }}"
-    data-pattern="\d| |,|\."
-    data-min="0"
-    data-max="{{ filter.range_max | money_without_currency }}"
-  >
-  <label class="field__label" for="{{ id_prefix }}{{ filter.label | escape }}-LTE">
-    {{- 'products.facets.to' | t -}}
-  </label>
-</div>
+{% javascript %}
+  (function(){
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+    function update(sliderEl){
+      var container = sliderEl.closest('.price-slider');
+      if(!container) return;
+      var minRange = container.querySelector('.price-slider__range--min');
+      var maxRange = container.querySelector('.price-slider__range--max');
+      var minHidden = document.getElementById(minRange.dataset.targetMinId);
+      var maxHidden = document.getElementById(maxRange.dataset.targetMaxId);
+      var minDisplay = container.querySelector('[data-role="min-display"]');
+      var maxDisplay = container.querySelector('[data-role="max-display"]');
+      var track = container.querySelector('[data-role="track"]');
+      if(!minRange || !maxRange || !minHidden || !maxHidden) return;
+
+      var min = parseFloat(minRange.value || '0');
+      var max = parseFloat(maxRange.value || minRange.max || '0');
+      var maxLimit = parseFloat(minRange.max || '0');
+
+      // Ensure handles do not cross
+      if(min > max){ var t = min; min = max; max = t; }
+      min = clamp(min, 0, maxLimit);
+      max = clamp(max, 0, maxLimit);
+
+      minRange.value = min; maxRange.value = max;
+      minHidden.value = min; maxHidden.value = max;
+      if(minDisplay) minDisplay.textContent = String(min);
+      if(maxDisplay) maxDisplay.textContent = String(max);
+
+      // Update highlight
+      if(track){
+        var left = (min / maxLimit) * 100; var right = 100 - (max / maxLimit) * 100;
+        track.style.left = left + '%';
+        track.style.right = right + '%';
+      }
+    }
+
+    function submitForm(container){
+      var form = container && container.closest('form');
+      if(!form) return;
+      if(typeof form.requestSubmit === 'function'){ form.requestSubmit(); }
+      else { form.submit(); }
+    }
+
+    document.addEventListener('input', function(e){
+      var r = e.target.closest('.price-slider__range');
+      if(!r) return;
+      update(r);
+    }, {passive:true});
+
+    // Submit on release for desktop; mobile drawer has Apply button so we don't force submit
+    ['change','mouseup','touchend','pointerup'].forEach(function(evt){
+      document.addEventListener(evt, function(e){
+        var r = e.target && e.target.closest && e.target.closest('.price-slider__range');
+        if(!r) return;
+        var container = r.closest('.price-slider');
+        if(!container) return;
+        // Only auto-submit when not inside the mobile drawer variant
+        if(!container.closest('.mobile-facets__submenu')){
+          submitForm(container);
+        }
+      });
+    });
+
+    // Initialize all sliders on load
+    document.querySelectorAll('.price-slider').forEach(function(c){
+      var m = c.querySelector('.price-slider__range--min');
+      if(m) update(m);
+    });
+  })();
+{% endjavascript %}

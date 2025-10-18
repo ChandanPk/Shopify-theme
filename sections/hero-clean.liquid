@@ -13,7 +13,7 @@
         <div class="hero-clean__description">{{ section.settings.description | default: '<p>Knobs, cabinet handles, concealed handles, and main door handles crafted from SS 304, Zinc Alloy, and Aluminum. Complete in-house production with superior Red & Red core.</p>' }}</div>
 
         <div class="hero-clean__buttons">
-          <a href="{{ section.settings.button_1_link | default: '/collections/handles' }}" class="hero-clean__btn hero-clean__btn--primary">
+          <a href="{{ section.settings.button_1_link | default: 'https://zguwvw-ph.myshopify.com/collections/handles-knobs-hooks' }}" class="hero-clean__btn hero-clean__btn--primary">
             {{ section.settings.button_1_text | default: 'EXPLORE HANDLES' }}
           </a>
         </div>
@@ -38,7 +38,12 @@
 
       <div class="hero-clean__image-section">
         <div class="hero-clean__image">
-          <img src="{{ 'hero banner.png' | asset_url }}" alt="Premium Hardware, Plywood, Tiles & Paints - Your Complete Building Solutions Partner" loading="eager">
+          {%- assign hero_alt = section.settings.title | default: 'Premium Hardware, Plywood, Tiles & Paints - Your Complete Building Solutions Partner' -%}
+          {%- if section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 1200 | image_tag: alt: hero_alt, loading: 'eager' }}
+          {%- else -%}
+            <img src="{{ 'hero banner.png' | asset_url }}" alt="{{ hero_alt }}" loading="eager">
+          {%- endif -%}
         </div>
       </div>
     </div>

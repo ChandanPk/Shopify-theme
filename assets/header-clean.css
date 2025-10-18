@@ -60,10 +60,10 @@ body {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.5rem 2rem;
+  gap: 2rem;
+  padding: 0.75rem 2rem;
   justify-content: space-between;
-  min-height: 60px;
+  min-height: 70px;
 }
 
 @media (max-width: 768px) {
@@ -99,58 +99,118 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Compact Logo */
+/* Professional Logo */
 .header-clean__logo {
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: #333;
+  color: #1a1a1a;
   font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-  transition: transform 0.2s ease;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
 }
 
 .header-clean__logo:hover {
-  transform: scale(1.02);
+  transform: translateY(-1px);
+  opacity: 0.85;
 }
 
 .header-clean__logo-image {
-  max-height: 35px;
+  max-height: 50px;
   width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
 }
 
-/* Compact Brand Logo */
+.header-clean__logo:hover .header-clean__logo-image {
+  filter: brightness(1.05);
+}
+
+/* Professional Brand Logo - Text Only */
 .header-clean__logo-brand {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
 }
 
+/* Icon styles (commented out - icon removed)
 .header-clean__logo-icon {
-  width: 28px;
-  height: 28px;
+  width: 42px;
+  height: 42px;
   background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-  border-radius: 6px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(255, 165, 0, 0.3);
+  box-shadow: 0 3px 12px rgba(255, 165, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.header-clean__logo:hover .header-clean__logo-icon {
+  box-shadow: 0 5px 18px rgba(255, 165, 0, 0.35);
+  transform: translateY(-2px);
 }
 
 .header-clean__logo-icon svg {
-  width: 16px;
-  height: 16px;
-  stroke: #333;
+  width: 22px;
+  height: 22px;
+  stroke: #1a1a1a;
   stroke-width: 2.5;
 }
+*/
 
 .header-clean__brand-name {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #333;
-  letter-spacing: -0.02em;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* Mobile responsive logo styles */
+@media (max-width: 1024px) {
+  .header-clean__logo {
+    font-size: 1.4rem;
+  }
+  
+  .header-clean__logo-image {
+    max-height: 44px;
+  }
+  
+  .header-clean__brand-name {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-clean__logo {
+    font-size: 1.3rem;
+    padding: 0.3rem 0;
+  }
+  
+  .header-clean__logo-image {
+    max-height: 38px;
+  }
+  
+  .header-clean__brand-name {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-clean__logo {
+    font-size: 1.2rem;
+  }
+  
+  .header-clean__logo-image {
+    max-height: 34px;
+  }
+  
+  .header-clean__brand-name {
+    font-size: 1.2rem;
+  }
 }
 
 /* Compact Search Container */
@@ -388,6 +448,20 @@ body {
   opacity: 1;
 }
 
+/* Disabled Navigation Link */
+.header-clean__nav-link--disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.header-clean__nav-link--disabled:hover {
+  color: #333;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Dropdown Styles */
 .header-clean__dropdown {
   position: absolute;
@@ -496,6 +570,20 @@ body {
 
 .header-clean__dropdown-link:hover .header-clean__dropdown-icon svg {
   stroke: white;
+}
+
+/* Disabled Dropdown Link */
+.header-clean__dropdown-link--disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.header-clean__dropdown-link--disabled:hover {
+  background: #f8f8f8;
+  color: #333;
+  transform: none;
+  box-shadow: none;
 }
 
 .header-clean__dropdown-link-title {
