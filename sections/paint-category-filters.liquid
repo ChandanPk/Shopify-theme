@@ -1,0 +1,304 @@
+{{ 'paint-category.css' | asset_url | stylesheet_tag }}
+
+<div class="paint-category-filters">
+  <div class="paint-category-filters__container">
+    
+    {% if section.settings.filter_layout == 'sidebar' %}
+      <div class="paint-category-filters__sidebar">
+        
+        {% if section.settings.enable_brand_filter %}
+        <div class="paint-category-filters__group">
+          <h3 class="paint-category-filters__title">Brand</h3>
+          <div class="paint-category-filters__options">
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="brand" value="asian-paints">
+              <span>Asian Paints</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="brand" value="berger-paints">
+              <span>Berger Paints</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="brand" value="birla-paints">
+              <span>Birla Paints</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="brand" value="nerolac-paints">
+              <span>Nerolac Paints</span>
+            </label>
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if section.settings.enable_price_filter %}
+        <div class="paint-category-filters__group">
+          <h3 class="paint-category-filters__title">Price Range</h3>
+          <div class="paint-category-filters__price-range">
+            <input type="range" name="price_min" min="0" max="10000" value="0" class="paint-category-filters__price-slider">
+            <input type="range" name="price_max" min="0" max="10000" value="10000" class="paint-category-filters__price-slider">
+            <div class="paint-category-filters__price-labels">
+              <span class="paint-category-filters__price-min">₹0</span>
+              <span class="paint-category-filters__price-max">₹10,000+</span>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if section.settings.enable_type_filter %}
+        <div class="paint-category-filters__group">
+          <h3 class="paint-category-filters__title">Paint Type</h3>
+          <div class="paint-category-filters__options">
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="type" value="interior">
+              <span>Interior</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="type" value="exterior">
+              <span>Exterior</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="type" value="primer">
+              <span>Primer</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="type" value="texture">
+              <span>Texture</span>
+            </label>
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if section.settings.enable_warranty_filter %}
+        <div class="paint-category-filters__group">
+          <h3 class="paint-category-filters__title">Warranty</h3>
+          <div class="paint-category-filters__options">
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="warranty" value="1-year">
+              <span>1 Year</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="warranty" value="2-years">
+              <span>2 Years</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="warranty" value="3-years">
+              <span>3 Years</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="warranty" value="5-years">
+              <span>5 Years</span>
+            </label>
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if section.settings.enable_finish_filter %}
+        <div class="paint-category-filters__group">
+          <h3 class="paint-category-filters__title">Finish</h3>
+          <div class="paint-category-filters__options">
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="finish" value="matte">
+              <span>Matte</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="finish" value="satin">
+              <span>Satin</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="finish" value="gloss">
+              <span>Gloss</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="finish" value="semi-gloss">
+              <span>Semi-Gloss</span>
+            </label>
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if section.settings.enable_size_filter %}
+        <div class="paint-category-filters__group">
+          <h3 class="paint-category-filters__title">Size</h3>
+          <div class="paint-category-filters__options">
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="size" value="1-liter">
+              <span>1 Liter</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="size" value="4-liter">
+              <span>4 Liter</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="size" value="10-liter">
+              <span>10 Liter</span>
+            </label>
+            <label class="paint-category-filters__option">
+              <input type="checkbox" name="size" value="20-liter">
+              <span>20 Liter</span>
+            </label>
+          </div>
+        </div>
+        {% endif %}
+        
+        <div class="paint-category-filters__actions">
+          <button type="button" class="paint-category-filters__clear">Clear All</button>
+          <button type="button" class="paint-category-filters__apply">Apply Filters</button>
+        </div>
+        
+      </div>
+    {% else %}
+      <!-- Horizontal filter layout -->
+      <div class="paint-category-filters__horizontal">
+        <div class="paint-category-filters__horizontal-content">
+          
+          {% if section.settings.enable_brand_filter %}
+          <div class="paint-category-filters__horizontal-group">
+            <select name="brand" class="paint-category-filters__select">
+              <option value="">All Brands</option>
+              <option value="asian-paints">Asian Paints</option>
+              <option value="berger-paints">Berger Paints</option>
+              <option value="birla-paints">Birla Paints</option>
+              <option value="nerolac-paints">Nerolac Paints</option>
+            </select>
+          </div>
+          {% endif %}
+          
+          {% if section.settings.enable_price_filter %}
+          <div class="paint-category-filters__horizontal-group">
+            <select name="price_range" class="paint-category-filters__select">
+              <option value="">All Prices</option>
+              <option value="0-500">Under ₹500</option>
+              <option value="500-1000">₹500 - ₹1,000</option>
+              <option value="1000-2000">₹1,000 - ₹2,000</option>
+              <option value="2000-5000">₹2,000 - ₹5,000</option>
+              <option value="5000+">Above ₹5,000</option>
+            </select>
+          </div>
+          {% endif %}
+          
+          {% if section.settings.enable_type_filter %}
+          <div class="paint-category-filters__horizontal-group">
+            <select name="type" class="paint-category-filters__select">
+              <option value="">All Types</option>
+              <option value="interior">Interior</option>
+              <option value="exterior">Exterior</option>
+              <option value="primer">Primer</option>
+              <option value="texture">Texture</option>
+            </select>
+          </div>
+          {% endif %}
+          
+        </div>
+      </div>
+    {% endif %}
+    
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const filterForm = document.querySelector('.paint-category-filters');
+  const clearButton = filterForm?.querySelector('.paint-category-filters__clear');
+  const applyButton = filterForm?.querySelector('.paint-category-filters__apply');
+  
+  if (clearButton) {
+    clearButton.addEventListener('click', function() {
+      const checkboxes = filterForm.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(checkbox => checkbox.checked = false);
+      
+      const selects = filterForm.querySelectorAll('select');
+      selects.forEach(select => select.selectedIndex = 0);
+    });
+  }
+  
+  if (applyButton) {
+    applyButton.addEventListener('click', function() {
+      // Collect filter values and update URL
+      const formData = new FormData();
+      const checkboxes = filterForm.querySelectorAll('input[type="checkbox"]:checked');
+      const selects = filterForm.querySelectorAll('select');
+      
+      checkboxes.forEach(checkbox => {
+        formData.append(checkbox.name, checkbox.value);
+      });
+      
+      selects.forEach(select => {
+        if (select.value) {
+          formData.append(select.name, select.value);
+        }
+      });
+      
+      // Update URL with filter parameters
+      const url = new URL(window.location);
+      url.search = '';
+      
+      for (let [key, value] of formData.entries()) {
+        url.searchParams.append(key, value);
+      }
+      
+      window.location.href = url.toString();
+    });
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Paint Category Filters",
+  "class": "section-paint-category-filters",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_brand_filter",
+      "label": "Enable brand filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_price_filter",
+      "label": "Enable price filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_type_filter",
+      "label": "Enable paint type filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_warranty_filter",
+      "label": "Enable warranty filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_finish_filter",
+      "label": "Enable finish filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_size_filter",
+      "label": "Enable size filter",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "Filter layout",
+      "options": [
+        {
+          "value": "sidebar",
+          "label": "Sidebar"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        }
+      ],
+      "default": "sidebar"
+    }
+  ]
+}
+{% endschema %}

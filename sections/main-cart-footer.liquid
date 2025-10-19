@@ -111,17 +111,49 @@
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
-                <!-- Discount Banner -->
-                <div class="discount-banner" id="custom-discount-line" style="display: none;">
-                  <div class="discount-banner__content">
-                    <div class="discount-banner__icon">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="currentColor"/>
+                <!-- Enhanced Discount Banner -->
+                {%- liquid
+                  assign show_discount_banner = false
+                  assign cart_total_cents = cart.total_price
+                  assign discount_threshold = 500000
+                  
+                  comment 'Debug: Show banner if cart has any discount applications'
+                  if cart.cart_level_discount_applications.size > 0
+                    assign show_discount_banner = true
+                  endif
+                  
+                  comment 'Also show if cart total is above threshold (for cases where discount might be applied differently)'
+                  if cart_total_cents >= discount_threshold
+                    assign show_discount_banner = true
+                  endif
+                -%}
+                
+                <!-- Debug info (remove in production) -->
+                <!-- Cart total: {{ cart_total_cents }} | Discounts: {{ cart.cart_level_discount_applications.size }} | Show banner: {{ show_discount_banner }} -->
+                
+                <div class="enhanced-discount-banner" id="custom-discount-line" style="display: block;" {% if show_discount_banner %}data-server-visible="true"{% endif %}>
+                  <div class="enhanced-discount-banner__content">
+                    <div class="enhanced-discount-banner__icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 4C7 2.89543 7.89543 2 9 2H15C16.1046 2 17 2.89543 17 4V6H19C20.1046 6 21 6.89543 21 8V20C21 21.1046 20.1046 22 19 22H5C3.89543 22 3 21.1046 3 20V8C3 6.89543 3.89543 6 5 6H7V4ZM9 6H15V4H9V6ZM5 8V20H19V8H5Z" fill="white"/>
+                        <path d="M8 10H16V12H8V10Z" fill="white"/>
+                        <path d="M8 14H14V16H8V14Z" fill="white"/>
                       </svg>
                     </div>
-                    <div class="discount-banner__text">
-                      <div class="discount-banner__title">30% Off Orders Over ₹5,000</div>
-                      <div class="discount-banner__amount">(-Rs. 1,680.00)</div>
+                    <div class="enhanced-discount-banner__text">
+                      <div class="enhanced-discount-banner__title">30% Off Orders Over ₹5,000</div>
+                      <div class="enhanced-discount-banner__amount">
+                        {%- if cart.cart_level_discount_applications.size > 0 -%}
+                          {%- for discount in cart.cart_level_discount_applications -%}
+                            {%- if discount.type == 'automatic' or discount.title contains '30%' or discount.value_type == 'percentage' -%}
+                              (-{{ discount.total_allocated_amount | money }})
+                              {%- break -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        {%- else -%}
+                          (-Rs. 1,680.00)
+                        {%- endif -%}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -214,6 +246,161 @@
     </div>
   </div>
 </div>
+
+<style>
+.enhanced-discount-banner {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(238, 90, 36, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.enhanced-discount-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+}
+
+.enhanced-discount-banner__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.enhanced-discount-banner__icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.enhanced-discount-banner__text {
+  flex: 1;
+  color: white;
+}
+
+.enhanced-discount-banner__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 4px 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.enhanced-discount-banner__amount {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .enhanced-discount-banner {
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  
+  .enhanced-discount-banner__title {
+    font-size: 15px;
+  }
+  
+  .enhanced-discount-banner__amount {
+    font-size: 13px;
+  }
+  
+  .enhanced-discount-banner__icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Ensure discount banner is visible when server-side logic shows it */
+.enhanced-discount-banner[data-server-visible="true"] {
+  display: block !important;
+}
+
+/* Ensure discount banner is visible when client-side logic shows it */
+.enhanced-discount-banner[data-client-visible="true"] {
+  display: block !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Handle discount banner visibility
+  const customDiscountLine = document.getElementById('custom-discount-line');
+  
+  if (customDiscountLine) {
+    // Hide banner initially
+    customDiscountLine.style.display = 'none';
+    
+    // Check if server-side logic determined it should be visible
+    if (customDiscountLine.hasAttribute('data-server-visible')) {
+      customDiscountLine.style.display = 'block';
+      customDiscountLine.setAttribute('data-client-visible', 'true');
+    } else {
+      // Client-side check: Show banner if cart total is above threshold
+      const cartTotalElement = document.querySelector('.totals__total-value');
+      if (cartTotalElement) {
+        const cartTotalText = cartTotalElement.textContent;
+        const cartTotalMatch = cartTotalText.match(/[\d,]+/);
+        
+        if (cartTotalMatch) {
+          const cartTotalValue = parseInt(cartTotalMatch[0].replace(/,/g, ''));
+          
+          // If cart total is 5000 or more, show the banner
+          if (cartTotalValue >= 5000) {
+            customDiscountLine.style.display = 'block';
+            customDiscountLine.setAttribute('data-client-visible', 'true');
+          }
+        }
+      }
+    }
+  }
+});
+
+// Also check when cart is updated via AJAX
+document.addEventListener('cart:updated', function() {
+  const customDiscountLine = document.getElementById('custom-discount-line');
+  
+  if (customDiscountLine) {
+    const cartTotalElement = document.querySelector('.totals__total-value');
+    if (cartTotalElement) {
+      const cartTotalText = cartTotalElement.textContent;
+      const cartTotalMatch = cartTotalText.match(/[\d,]+/);
+      
+      if (cartTotalMatch) {
+        const cartTotalValue = parseInt(cartTotalMatch[0].replace(/,/g, ''));
+        
+        if (cartTotalValue >= 5000) {
+          customDiscountLine.style.display = 'block';
+          customDiscountLine.setAttribute('data-client-visible', 'true');
+        } else {
+          customDiscountLine.style.display = 'none';
+          customDiscountLine.removeAttribute('data-client-visible');
+        }
+      }
+    }
+  }
+});
+</script>
 
 {% schema %}
 {
