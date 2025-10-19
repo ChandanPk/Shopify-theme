@@ -12,8 +12,8 @@
         "feature_1": "Premium Materials (SS 304, Zinc Alloy)",
         "feature_2": "Red & Red Core Plywood",
         "feature_3": "25+ Years Experience",
-        "button_1_text": "EXPLORE HANDLES",
-        "button_1_link": "/collections/handles",
+        "button_1_text": "EXPLORE Collections",
+        "button_1_link": "/collections",
         "button_2_text": "REQUEST QUOTE",
         "button_2_link": "/pages/contact",
         "show_stats": true,
@@ -34,7 +34,8 @@
         "title": "Our Four Main Categories",
         "description": "<p>Discover our complete range of building materials and hardware solutions</p>"
       }
-    },
+    
+    }
 
   },
   "order": [

@@ -117,12 +117,12 @@
                   assign cart_total_cents = cart.total_price
                   assign discount_threshold = 500000
                   
-                  comment 'Debug: Show banner if cart has any discount applications'
+                  # Debug: Show banner if cart has any discount applications
                   if cart.cart_level_discount_applications.size > 0
                     assign show_discount_banner = true
                   endif
                   
-                  comment 'Also show if cart total is above threshold (for cases where discount might be applied differently)'
+                  # Also show if cart total is above threshold (for cases where discount might be applied differently)
                   if cart_total_cents >= discount_threshold
                     assign show_discount_banner = true
                   endif
