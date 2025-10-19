@@ -124,7 +124,8 @@
         <a href="https://zguwvw-ph.myshopify.com/collections/tiles" class="header-clean__nav-link">TILES</a>
       </div>
 
-      <!-- Category 4: Paints Dropdown -->
+      {% comment %} Category 4: Paints Dropdown temporarily hidden {% endcomment %}
+      {%- comment -%}
       <div class="header-clean__nav-item">
         <span class="header-clean__nav-link header-clean__nav-link--disabled">
           PAINTS
@@ -137,55 +138,13 @@
             <div class="header-clean__dropdown-section">
               <h4 class="header-clean__dropdown-title">Shop by Brands</h4>
               <div class="header-clean__dropdown-links">
-                <span class="header-clean__dropdown-link header-clean__dropdown-link--disabled">
-                  <div class="header-clean__dropdown-icon">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="header-clean__dropdown-link-title">Asian Paints</span>
-                    <span class="header-clean__dropdown-link-desc">Premium quality paints</span>
-                  </div>
-                </span>
-                <span class="header-clean__dropdown-link header-clean__dropdown-link--disabled">
-                  <div class="header-clean__dropdown-icon">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="header-clean__dropdown-link-title">Berger Paints</span>
-                    <span class="header-clean__dropdown-link-desc">Trusted paint solutions</span>
-                  </div>
-                </span>
-                <span class="header-clean__dropdown-link header-clean__dropdown-link--disabled">
-                  <div class="header-clean__dropdown-icon">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="header-clean__dropdown-link-title">Nerolac Paints</span>
-                    <span class="header-clean__dropdown-link-desc">Durable paint finishes</span>
-                  </div>
-                </span>
-                <span class="header-clean__dropdown-link header-clean__dropdown-link--disabled">
-                  <div class="header-clean__dropdown-icon">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="header-clean__dropdown-link-title">Birla Paints</span>
-                    <span class="header-clean__dropdown-link-desc">Quality paint products</span>
-                  </div>
-                </span>
+                <!-- paint brand links -->
               </div>
             </div>
           </div>
         </div>
       </div>
+      {%- endcomment -%}
     </nav>
 
     <!-- Right Actions -->
@@ -208,7 +167,7 @@
                 type="search" 
                 name="q" 
                 class="header-clean__search-field"
-                placeholder="Search handles, knobs, plywood, tiles, paints..."
+                placeholder="Search handles, knobs, plywood, tiles..."
                 value="{{ search.terms | escape }}"
                 autocomplete="off"
                 data-search-input
@@ -265,7 +224,7 @@
                     <a href="/collections/handles" class="header-clean__search-category">Handles</a>
                     <a href="/collections/plywood" class="header-clean__search-category">Plywood</a>
                     <a href="/collections/tiles" class="header-clean__search-category">Tiles</a>
-                    <a href="/collections/paints" class="header-clean__search-category">Paints</a>
+                    {%- comment -%}<a href="/collections/paints" class="header-clean__search-category">Paints</a>{%- endcomment -%}
                   </div>
                 </div>
               </div>
@@ -342,6 +301,7 @@
             </svg>
           </a>
 
+          {%- comment -%}
           <!-- Category 4: Paints (with submenu) -->
           <button class="header-clean__mobile-nav-item header-clean__mobile-nav-button" onclick="window.toggleMobileSubmenu(this)">
             <span>PAINTS</span>
@@ -355,6 +315,7 @@
             <a href="/collections/nerolac-paints" class="header-clean__mobile-submenu-item">Nerolac Paints</a>
             <a href="/collections/birla-paints" class="header-clean__mobile-submenu-item">Birla Paints</a>
           </div>
+          {%- endcomment -%}
 
           <!-- Additional Pages -->
           <a href="/pages/contact" class="header-clean__mobile-nav-item">

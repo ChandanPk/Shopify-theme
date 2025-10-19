@@ -4,7 +4,9 @@
   <div class="hero-clean__container">
     <div class="hero-clean__content">
       <div class="hero-clean__text-section">
-        <span class="hero-clean__badge">{{ section.settings.badge_text | default: 'AUSTO' }}</span>
+  {% if section.settings.badge_text != blank %}
+  <span class="hero-clean__badge">{{ section.settings.badge_text }}</span>
+  {% endif %}
         
         <h1 class="hero-clean__title">{{ section.settings.title | default: 'Furniture legs and knobs for IKEA and other furniture' }}</h1>
         
@@ -38,7 +40,7 @@
 
       <div class="hero-clean__image-section">
         <div class="hero-clean__image">
-          {%- assign hero_alt = section.settings.title | default: 'Premium Hardware, Plywood, Tiles & Paints - Your Complete Building Solutions Partner' -%}
+          {%- assign hero_alt = section.settings.title | default: 'Premium Hardware, Plywood, Tiles - Your Complete Building Solutions Partner' -%}
           {%- if section.settings.image != blank -%}
             {{ section.settings.image | image_url: width: 1200 | image_tag: alt: hero_alt, loading: 'eager' }}
           {%- else -%}

@@ -1,6 +1,5 @@
 {{ 'modern-product.css' | asset_url | stylesheet_tag }}
 {{ 'modern-product-enhanced.css' | asset_url | stylesheet_tag }}
-{{ 'modern-product.js' | asset_url | script_tag }}
 
 <section class="modern-product" data-section="{{ section.id }}">
   <div class="modern-product__container">
@@ -360,56 +359,101 @@
       
       <div class="modern-product__tab-panel" data-panel="specifications">
         <div class="modern-product__tab-text">
-          <table class="modern-product__specs-table">
-            {%- if product.metafields.custom.material -%}
+          {%- assign has_specs = false -%}
+          {%- if product.metafields.custom.material or product.metafields.custom.dimensions or product.metafields.custom.weight or product.metafields.custom.finish -%}
+            {%- assign has_specs = true -%}
+          {%- endif -%}
+          {%- if product.metafields.custom.specs.value and product.metafields.custom.specs.value.size > 0 -%}
+            {%- assign has_specs = true -%}
+          {%- endif -%}
+          
+          {%- if has_specs -%}
+            <table class="modern-product__specs-table">
+              {%- comment -%}
+                Built-in common fields (optional)
+              {%- endcomment -%}
+              {%- if product.metafields.custom.material -%}
+                <tr>
+                  <td>Material</td>
+                  <td>{{ product.metafields.custom.material }}</td>
+                </tr>
+              {%- endif -%}
+              {%- if product.metafields.custom.dimensions -%}
+                <tr>
+                  <td>Dimensions</td>
+                  <td>{{ product.metafields.custom.dimensions }}</td>
+                </tr>
+              {%- endif -%}
+              {%- if product.metafields.custom.weight -%}
+                <tr>
+                  <td>Weight</td>
+                  <td>{{ product.metafields.custom.weight }}</td>
+                </tr>
+              {%- endif -%}
+              {%- if product.metafields.custom.finish -%}
+                <tr>
+                  <td>Finish</td>
+                  <td>{{ product.metafields.custom.finish }}</td>
+                </tr>
+              {%- endif -%}
+
+              {%- comment -%}
+                Flexible per-product specs via metafield list: custom.specs (list of single-line text)
+                Each item should be formatted as "Label|Value". Example: "Center to center|160mm"
+              {%- endcomment -%}
+              {%- if product.metafields.custom.specs.value and product.metafields.custom.specs.value.size > 0 -%}
+                {%- for row in product.metafields.custom.specs.value -%}
+                  {%- assign parts = row | split: '|' -%}
+                  {%- if parts.size >= 2 -%}
+                    <tr>
+                      <td>{{ parts[0] | strip }}</td>
+                      <td>{{ parts[1] | strip }}</td>
+                    </tr>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </table>
+          {%- else -%}
+            <table class="modern-product__specs-table">
               <tr>
-                <td>Material</td>
-                <td>{{ product.metafields.custom.material }}</td>
+                <td>Product Code</td>
+                <td>{{ product.selected_or_first_available_variant.sku | default: product.handle | upcase }}</td>
               </tr>
-            {%- endif -%}
-            {%- if product.metafields.custom.dimensions -%}
-              <tr>
-                <td>Dimensions</td>
-                <td>{{ product.metafields.custom.dimensions }}</td>
-              </tr>
-            {%- endif -%}
-            {%- if product.metafields.custom.weight -%}
-              <tr>
-                <td>Weight</td>
-                <td>{{ product.metafields.custom.weight }}</td>
-              </tr>
-            {%- endif -%}
-            {%- if product.metafields.custom.finish -%}
-              <tr>
-                <td>Finish</td>
-                <td>{{ product.metafields.custom.finish }}</td>
-              </tr>
-            {%- endif -%}
-            <tr>
-              <td>SKU</td>
-              <td>{{ product.selected_or_first_available_variant.sku | default: 'N/A' }}</td>
-            </tr>
-          </table>
+              {%- if product.vendor != blank -%}
+                <tr>
+                  <td>Brand</td>
+                  <td>{{ product.vendor }}</td>
+                </tr>
+              {%- endif -%}
+              {%- if product.tags.size > 0 -%}
+                <tr>
+                  <td>Categories</td>
+                  <td>{{ product.tags | join: ', ' }}</td>
+                </tr>
+              {%- endif -%}
+            </table>
+          {%- endif -%}
         </div>
       </div>
       
       <div class="modern-product__tab-panel" data-panel="shipping">
         <div class="modern-product__tab-text">
-          <h4>Shipping Information</h4>
-          <ul>
-            <li>Free delivery on orders above ₹5,000</li>
-            <li>Same day delivery available in Bangalore</li>
-            <li>Standard delivery: 2-5 business days</li>
-            <li>Express delivery: 1-2 business days</li>
-          </ul>
-          
-          <h4>Returns Policy</h4>
-          <ul>
-            <li>30-day return policy</li>
-            <li>Items must be in original condition</li>
-            <li>Free returns for defective items</li>
-            <li>Return shipping costs may apply</li>
-          </ul>
+          {%- if section.settings.shipping_returns_policy != blank -%}
+            {{ section.settings.shipping_returns_policy }}
+          {%- else -%}
+            <h4>Shipping Information</h4>
+            <ul>
+              <li>Free delivery on orders above ₹5,000</li>
+              <li>Same day delivery available in Bangalore</li>
+            </ul>
+            
+            <h4>Returns Policy</h4>
+            <ul>
+              <li>Items must be in original condition</li>
+              <li>Free returns for defective items</li>
+              <li>Return shipping costs may apply</li>
+            </ul>
+          {%- endif -%}
         </div>
       </div>
     </div>
@@ -486,7 +530,43 @@
   {{ product | json }}
 </script>
 
+{{ 'modern-product.js' | asset_url | script_tag }}
+
 <script>
+// Tab Switching - Inline fallback to ensure it works
+(function() {
+  function initProductTabs() {
+    const tabs = document.querySelectorAll('.modern-product__tab');
+    const panels = document.querySelectorAll('.modern-product__tab-panel');
+    
+    if (!tabs.length || !panels.length) return;
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        const targetPanel = this.getAttribute('data-tab');
+        
+        // Remove active class from all tabs and panels
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        
+        // Add active class to clicked tab and corresponding panel
+        this.classList.add('active');
+        const panel = document.querySelector(`[data-panel="${targetPanel}"]`);
+        if (panel) {
+          panel.classList.add('active');
+        }
+      });
+    });
+  }
+  
+  // Initialize immediately if DOM is ready, otherwise wait
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProductTabs);
+  } else {
+    initProductTabs();
+  }
+})();
+
 // Size Guide Modal Functions
 function openSizeGuide() {
   document.getElementById('sizeGuideModal').classList.add('active');
@@ -506,11 +586,14 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   // Close modal when clicking outside
-  document.getElementById('sizeGuideModal').addEventListener('click', function(e) {
-    if (e.target === this) {
-      closeSizeGuide();
-    }
-  });
+  const sizeGuideModal = document.getElementById('sizeGuideModal');
+  if (sizeGuideModal) {
+    sizeGuideModal.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeSizeGuide();
+      }
+    });
+  }
   
   // Update selected option display
   const optionInputs = document.querySelectorAll('.modern-product__color-input, .modern-product__size-input, .modern-product__option-input');
@@ -557,6 +640,13 @@ document.addEventListener('DOMContentLoaded', function() {
       ],
       "default": "thumbnail",
       "label": "Gallery layout"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping_returns_policy",
+      "label": "Shipping & returns (global)",
+      "info": "This content appears in the Shipping & Returns tab for all products using this section.",
+      "default": "<h4>Shipping Information</h4><ul><li>Free delivery on orders above ₹5,000</li><li>Same day delivery available in Bangalore</li></ul><h4>Returns Policy</h4><ul><li>Items must be in original condition</li><li>Free returns for defective items</li><li>Return shipping costs may apply</li></ul>"
     }
   ]
 }

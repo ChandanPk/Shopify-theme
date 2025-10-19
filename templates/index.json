@@ -4,10 +4,10 @@
     "hero_clean": {
       "type": "hero-clean",
       "settings": {
-        "badge_text": "HARDREX",
-        "title": "Premium Hardware, Plywood, Tiles & Paints",
+  "badge_text": "",
+  "title": "Premium Hardware, Plywood & Tiles",
         "subtitle": "Your Complete Building Solutions Partner",
-        "description": "<p>From handles and knobs to premium plywood, quality tiles, and trusted paint brands - we provide everything you need for your construction and renovation projects. 25+ years of expertise in quality materials.</p>",
+  "description": "<p>From handles and knobs to premium plywood and quality tiles - we provide everything you need for your construction and renovation projects. 25+ years of expertise in quality materials.</p>",
         "show_features": true,
         "feature_1": "Premium Materials (SS 304, Zinc Alloy)",
         "feature_2": "Red & Red Core Plywood",
@@ -19,7 +19,7 @@
         "show_stats": true,
         "stat_1_number": "25+",
         "stat_1_label": "Years Experience",
-        "stat_2_number": "4",
+        "stat_2_number": "3",
         "stat_2_label": "Main Categories",
         "stat_3_number": "100%",
         "stat_3_label": "Quality Assured",

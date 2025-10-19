@@ -29,6 +29,9 @@
       role="list"
     >
       {%- for collection in collections -%}
+        {% if collection.handle contains 'paint' %}
+          {% continue %}
+        {% endif %}
         <li
           class="collection-list__item grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {% if settings.animations_reveal_on_scroll %}

@@ -629,7 +629,8 @@
 
       </div>
       
-      <!-- Brand Logos Section -->
+      {%- comment -%}
+      <!-- Brand Logos Section (paint brands hidden) -->
       <div class="categories-clean__brand-logos">
         <div class="categories-clean__logos-scroll">
           <div class="categories-clean__logos-track">
@@ -649,6 +650,7 @@
           </div>
         </div>
       </div>
+      {%- endcomment -%}
     </div>
 
   </div>
@@ -668,7 +670,7 @@
       "type": "text",
       "id": "title",
       "label": "Section Title",
-      "default": "Our Four Main Categories"
+      "default": "Our Three Main Categories"
     },
     {
       "type": "richtext",
@@ -679,9 +681,9 @@
   ],
   "presets": [
     {
-      "name": "Four Categories Section",
+      "name": "Three Categories Section",
       "settings": {
-        "title": "Our Four Main Categories",
+        "title": "Our Three Main Categories",
         "description": "<p>Discover our complete range of building materials and hardware solutions</p>"
       }
     }
