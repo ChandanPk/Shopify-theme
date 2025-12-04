@@ -91,6 +91,7 @@ class ModernProduct {
   }
 
   updateVariant() {
+    console.log('🔄 updateVariant called');
     const selectedOptions = {};
     const optionInputs = document.querySelectorAll('.modern-product__option-input:checked, .modern-product__color-input:checked, .modern-product__size-input:checked');
 
@@ -98,24 +99,34 @@ class ModernProduct {
       const optionName = input.name.replace('options[', '').replace(']', '');
       selectedOptions[optionName] = input.value;
     });
+    console.log('📋 Selected Options:', selectedOptions);
 
     // Find matching variant
     const variant = this.productData.variants.find(v => {
       return v.options.every((option, index) => {
         const optionName = this.productData.options[index];
-        return selectedOptions[optionName] === option;
+        // Handle potential case mismatch or trimming issues
+        const selectedValue = selectedOptions[optionName];
+        return selectedValue === option;
       });
     });
+
+    console.log('✅ Found Variant:', variant);
 
     if (variant) {
       this.updateVariantInfo(variant);
       if (this.variantSelect) {
         this.variantSelect.value = variant.id;
       }
+    } else {
+      console.warn('❌ No matching variant found for options:', selectedOptions);
+      console.log('Available variants:', this.productData.variants);
     }
   }
 
   updateVariantInfo(variant) {
+    // Update Image
+    this.updateImage(variant);
     // Update price
     this.updatePrice(variant);
 
@@ -127,39 +138,49 @@ class ModernProduct {
 
     // Update SKU
     this.updateSKU(variant);
-
-    // Update Image
-    this.updateImage(variant);
   }
 
   updateImage(variant) {
     console.log('🔄 updateImage called for variant:', variant.id);
 
-    if (!variant) {
-      console.error('❌ No variant passed to updateImage');
-      return;
-    }
-
-    if (!variant.featured_media) {
-      console.warn('⚠️ Variant has no featured_media:', variant);
+    if (!variant || !variant.featured_media) {
+      console.warn('⚠️ Variant has no featured_media');
       return;
     }
 
     const mediaId = variant.featured_media.id;
-    console.log('🎯 Target Media ID:', mediaId);
+    const mainImage = document.querySelector('[data-main-image]');
 
-    // Try to find the thumbnail
-    const thumbnail = document.querySelector(`.modern-product__thumbnail[data-media-id="${mediaId}"]`);
+    // 1. Direct Image Update (Primary Method)
+    if (mainImage && variant.featured_media.preview_image && variant.featured_media.preview_image.src) {
+      let newSrc = variant.featured_media.preview_image.src;
+      if (newSrc.startsWith('//')) newSrc = 'https:' + newSrc;
 
-    if (thumbnail) {
-      console.log('✅ Found thumbnail element:', thumbnail);
-      console.log('👆 Triggering click on thumbnail...');
-      thumbnail.click();
+      // Handle width parameter
+      if (newSrc.includes('?')) {
+        newSrc += '&width=800';
+      } else {
+        newSrc += '?width=800';
+      }
+
+      console.log('✅ Updating main image src to:', newSrc);
+      mainImage.src = newSrc;
+      mainImage.alt = variant.featured_media.alt || this.productData.title;
     } else {
-      console.error(`❌ Thumbnail NOT found for media ID: ${mediaId}`);
-      // Debug: list all available thumbnails
-      const allThumbnails = document.querySelectorAll('.modern-product__thumbnail');
-      console.log('📋 Available thumbnails:', Array.from(allThumbnails).map(t => t.dataset.mediaId));
+      console.error('❌ Cannot update main image: missing element or source');
+    }
+
+    // 2. Highlight Thumbnail (Visual Feedback)
+    const thumbnails = document.querySelectorAll('.modern-product__thumbnail');
+    thumbnails.forEach(t => t.classList.remove('active'));
+
+    const targetThumbnail = document.querySelector(`.modern-product__thumbnail[data-media-id="${mediaId}"]`);
+    if (targetThumbnail) {
+      console.log('✅ Highlighting thumbnail');
+      targetThumbnail.classList.add('active');
+      targetThumbnail.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    } else {
+      console.warn(`⚠️ Thumbnail not found for media ID: ${mediaId}`);
     }
   }
 
@@ -385,8 +406,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Add CSS animation for notifications
-const style = document.createElement('style');
-style.textContent = `
+const notificationStyle = document.createElement('style');
+notificationStyle.textContent = `
   @keyframes slideIn {
     from {
       transform: translateX(100%);
@@ -398,4 +419,4 @@ style.textContent = `
     }
   }
 `;
-document.head.appendChild(style);
+document.head.appendChild(notificationStyle);

@@ -3,7 +3,8 @@
   background: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid #f0f0f0;
   position: fixed;
-  top: 32px; /* Always positioned below promotional banner */
+  top: 32px;
+  /* Always positioned below promotional banner */
   left: 0;
   right: 0;
   width: 100%;
@@ -16,19 +17,22 @@
 
 @media (max-width: 768px) {
   .header-clean {
-    top: 28px; /* Mobile promotional banner height */
+    top: 28px;
+    /* Mobile promotional banner height */
   }
 }
 
 /* Main content compensation for promotional banner + header */
 #MainContent {
-  padding-top: calc(32px + 60px); /* promotional banner height + header height */
+  padding-top: 110px !important;
+  /* promotional banner height + header height + buffer */
   margin-top: 0;
 }
 
 @media (max-width: 768px) {
   #MainContent {
-    padding-top: calc(28px + 55px); /* mobile banner + mobile header */
+    padding-top: 100px !important;
+    /* mobile banner + mobile header + buffer */
   }
 }
 
@@ -77,7 +81,8 @@ body {
 
 @media (max-width: 768px) {
   .header-clean__delivery-info {
-    display: none; /* Hide on mobile to save space */
+    display: none;
+    /* Hide on mobile to save space */
   }
 }
 
@@ -651,9 +656,12 @@ body {
 }
 
 @keyframes cartPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.1);
   }
@@ -847,22 +855,22 @@ body {
   .header-clean__wrapper {
     padding: 1rem;
   }
-  
+
   .header-clean__actions {
     gap: 0.5rem;
   }
-  
+
   .header-clean__search,
   .header-clean__cart,
   .header-clean__menu-toggle {
     padding: 0.6rem;
   }
-  
+
   .header-clean__icon {
     width: 20px;
     height: 20px;
   }
-  
+
   .header-clean__cart-count {
     min-width: 16px;
     height: 16px;
@@ -870,39 +878,39 @@ body {
     top: -1px;
     right: -1px;
   }
-  
+
   /* Mobile Search Input */
   .header-clean__search-input {
     padding: 1.5rem 1rem;
     border-radius: 0 0 8px 8px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   }
-  
+
   .header-clean__search-field {
     font-size: 1rem;
     padding: 0.875rem 2.5rem 0.875rem 1.25rem;
   }
-  
+
   .header-clean__search-submit {
     width: 36px;
     height: 36px;
     right: 6px;
   }
-  
+
   .header-clean__search-submit svg {
     width: 16px;
     height: 16px;
   }
-  
+
   .header-clean__search-suggestions {
     margin-top: 1rem;
     padding-top: 1rem;
   }
-  
+
   .header-clean__search-links {
     gap: 0.5rem;
   }
-  
+
   .header-clean__search-link {
     font-size: 0.8rem;
     padding: 0.4rem 0.8rem;
@@ -934,11 +942,11 @@ body {
     grid-template-columns: auto 1fr auto;
     gap: 1rem;
   }
-  
+
   .header-clean__nav {
     display: none;
   }
-  
+
   .header-clean__search-container {
     position: fixed;
     top: 100%;
@@ -952,18 +960,18 @@ body {
     opacity: 0;
     pointer-events: none;
   }
-  
+
   .header-clean__search-container.mobile-active {
     opacity: 1;
     pointer-events: all;
     transform: translateY(-100%);
   }
-  
+
   .header-clean__search-wrapper {
     border-radius: 12px;
     padding: 1rem 1.5rem;
   }
-  
+
   .header-clean__search-dropdown {
     position: static;
     box-shadow: none;
@@ -973,11 +981,11 @@ body {
     min-width: auto;
     border-top: 1px solid #f0f0f0;
   }
-  
+
   .header-clean__search-links {
     grid-template-columns: 1fr;
   }
-  
+
   .header-clean__actions {
     gap: 1rem;
   }
@@ -1028,7 +1036,8 @@ body {
 }
 
 /* Fix for any potential body margin/padding issues */
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
 }
@@ -1038,20 +1047,22 @@ html, body {
 .template-product #MainContent,
 .template-collection #MainContent,
 .template-page #MainContent {
-  padding-top: calc(32px + 60px) !important; /* banner + header */
+  padding-top: calc(32px + 60px) !important;
+  /* banner + header */
 }
 
 @media (max-width: 768px) {
+
   .template-index #MainContent,
   .template-product #MainContent,
   .template-collection #MainContent,
   .template-page #MainContent {
-    padding-top: calc(28px + 55px) !important; /* mobile banner + mobile header */
+    padding-top: calc(28px + 55px) !important;
+    /* mobile banner + mobile header */
   }
 }
-/
-* Mobile Menu Styles */
-.header-clean__mobile-menu {
+
+* Mobile Menu Styles */ .header-clean__mobile-menu {
   position: fixed;
   top: 0;
   left: 0;
@@ -1356,11 +1367,13 @@ body.mobile-menu-open {
 /* Fix mobile header positioning */
 @media (max-width: 1024px) {
   .header-clean {
-    top: 28px; /* Ensure proper spacing below promotional banner */
+    top: 28px;
+    /* Ensure proper spacing below promotional banner */
   }
-  
+
   #MainContent {
-    padding-top: calc(28px + 55px) !important; /* Mobile banner + mobile header */
+    padding-top: calc(28px + 55px) !important;
+    /* Mobile banner + mobile header */
   }
 }
 
@@ -1369,15 +1382,17 @@ body.mobile-menu-open {
   .header-clean__delivery-info {
     display: none !important;
   }
-  
+
   .header-clean__search-container {
     display: none !important;
   }
-  
+
   .header-clean__actions {
     gap: 0.5rem;
   }
-}/*
+}
+
+/*
  Mobile Menu Styles - Complete Implementation */
 .header-clean__mobile-menu {
   position: fixed;
@@ -1642,7 +1657,9 @@ body.mobile-menu-open {
   .header-clean__mobile-menu-content {
     width: 100%;
   }
-}/* Updat
+}
+
+/* Updat
 ed Mobile Navigation - Mantara Style */
 .header-clean__mobile-nav {
   padding: 0 !important;
@@ -1773,9 +1790,11 @@ ed Mobile Navigation - Mantara Style */
 }
 
 /* Ensure new navigation items are visible */
-.header-clean__mobile-nav > .header-clean__mobile-nav-item {
+.header-clean__mobile-nav>.header-clean__mobile-nav-item {
   display: flex !important;
-}/* ===== 
+}
+
+/* ===== 
 MOBILE MENU STYLES ===== */
 .header-clean__mobile-menu {
   position: fixed;
@@ -2049,7 +2068,9 @@ body.mobile-menu-open {
 
 .header-clean__mobile-menu-content {
   z-index: 10000 !important;
-}/* ==
+}
+
+/* ==
 === CLEAN MOBILE SIDEBAR LAYOUT ===== */
 /* Force the correct layout structure */
 .header-clean__mobile-menu-content {
@@ -2065,7 +2086,7 @@ body.mobile-menu-open {
 }
 
 /* Clean navigation items styling */
-.header-clean__mobile-nav > a.header-clean__mobile-nav-item {
+.header-clean__mobile-nav>a.header-clean__mobile-nav-item {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -2080,16 +2101,16 @@ body.mobile-menu-open {
   background: white !important;
 }
 
-.header-clean__mobile-nav > a.header-clean__mobile-nav-item:hover {
+.header-clean__mobile-nav>a.header-clean__mobile-nav-item:hover {
   background: #f8f8f8 !important;
 }
 
-.header-clean__mobile-nav > a.header-clean__mobile-nav-item:last-child {
+.header-clean__mobile-nav>a.header-clean__mobile-nav-item:last-child {
   border-bottom: none !important;
 }
 
 /* Arrow styling for navigation items */
-.header-clean__mobile-nav > a.header-clean__mobile-nav-item .header-clean__mobile-arrow {
+.header-clean__mobile-nav>a.header-clean__mobile-nav-item .header-clean__mobile-arrow {
   width: 16px !important;
   height: 16px !important;
   stroke: #999 !important;
@@ -2175,7 +2196,9 @@ body.mobile-menu-open {
 
 .header-clean__mobile-menu-content {
   z-index: 99999999 !important;
-}/* ==
+}
+
+/* ==
 === FORCE MOBILE MENU CONTENT VISIBILITY ===== */
 /* Make sure all mobile menu elements are visible */
 .header-clean__mobile-menu * {

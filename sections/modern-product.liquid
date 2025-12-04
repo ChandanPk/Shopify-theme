@@ -27,7 +27,7 @@
       
       {%- if product.media.size > 1 -%}
         <div class="modern-product__thumbnails">
-          {%- for media in product.media limit: 6 -%}
+          {%- for media in product.media -%}
             <button 
               class="modern-product__thumbnail {% if forloop.first %}active{% endif %}"
               data-thumbnail="{{ forloop.index0 }}"
