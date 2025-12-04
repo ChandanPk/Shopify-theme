@@ -1,5 +1,13 @@
 {
   "sections": {
+    "tiles_banner": {
+      "type": "collection-banner-clean",
+      "settings": {
+        "show_collection_description": false,
+        "show_collection_image": true,
+        "banner_height": "medium"
+      }
+    },
     "main-collection-product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
@@ -21,6 +29,7 @@
     }
   },
   "order": [
+    "tiles_banner",
     "main-collection-product-grid"
   ]
 }

@@ -1,16 +1,24 @@
 // Modern Product Page Functionality
 class ModernProduct {
   constructor() {
-    this.productData = JSON.parse(document.querySelector('[data-product-json]').textContent);
+    console.log('🚀 ModernProduct initialized');
+    const productJson = document.querySelector('[data-product-json]');
+    if (productJson) {
+      this.productData = JSON.parse(productJson.textContent);
+    } else {
+      console.error('❌ Product JSON not found!');
+      return;
+    }
+
     this.form = document.querySelector('[data-product-form]');
     this.variantSelect = document.querySelector('[data-variant-select]');
     this.addToCartBtn = document.querySelector('[data-add-to-cart]');
     this.priceElement = document.querySelector('[data-price]');
     this.inventoryElement = document.querySelector('[data-inventory]');
-    
+
     this.init();
   }
-  
+
   init() {
     this.setupImageGallery();
     this.setupQuantityControls();
@@ -18,19 +26,19 @@ class ModernProduct {
     this.setupTabs();
     this.setupFormSubmission();
   }
-  
+
   setupImageGallery() {
     const mainImage = document.querySelector('[data-main-image]');
     const thumbnails = document.querySelectorAll('[data-thumbnail]');
-    
+
     thumbnails.forEach(thumbnail => {
       thumbnail.addEventListener('click', () => {
         // Remove active class from all thumbnails
         thumbnails.forEach(t => t.classList.remove('active'));
-        
+
         // Add active class to clicked thumbnail
         thumbnail.classList.add('active');
-        
+
         // Update main image
         const img = thumbnail.querySelector('img');
         if (img && mainImage) {
@@ -40,26 +48,26 @@ class ModernProduct {
       });
     });
   }
-  
+
   setupQuantityControls() {
     const quantityInput = document.querySelector('[data-quantity-input]');
     const minusBtn = document.querySelector('[data-quantity-minus]');
     const plusBtn = document.querySelector('[data-quantity-plus]');
-    
+
     if (!quantityInput || !minusBtn || !plusBtn) return;
-    
+
     minusBtn.addEventListener('click', () => {
       const currentValue = parseInt(quantityInput.value);
       if (currentValue > 1) {
         quantityInput.value = currentValue - 1;
       }
     });
-    
+
     plusBtn.addEventListener('click', () => {
       const currentValue = parseInt(quantityInput.value);
       quantityInput.value = currentValue + 1;
     });
-    
+
     // Prevent invalid input
     quantityInput.addEventListener('input', () => {
       const value = parseInt(quantityInput.value);
@@ -68,29 +76,29 @@ class ModernProduct {
       }
     });
   }
-  
+
   setupVariantSelection() {
-    const optionInputs = document.querySelectorAll('.modern-product__option-input');
-    
+    const optionInputs = document.querySelectorAll('.modern-product__option-input, .modern-product__color-input, .modern-product__size-input');
+
     optionInputs.forEach(input => {
       input.addEventListener('change', () => {
         this.updateVariant();
       });
     });
-    
+
     // Initial variant update
     this.updateVariant();
   }
-  
+
   updateVariant() {
     const selectedOptions = {};
-    const optionInputs = document.querySelectorAll('.modern-product__option-input:checked');
-    
+    const optionInputs = document.querySelectorAll('.modern-product__option-input:checked, .modern-product__color-input:checked, .modern-product__size-input:checked');
+
     optionInputs.forEach(input => {
       const optionName = input.name.replace('options[', '').replace(']', '');
       selectedOptions[optionName] = input.value;
     });
-    
+
     // Find matching variant
     const variant = this.productData.variants.find(v => {
       return v.options.every((option, index) => {
@@ -98,42 +106,78 @@ class ModernProduct {
         return selectedOptions[optionName] === option;
       });
     });
-    
+
     if (variant) {
       this.updateVariantInfo(variant);
-      this.variantSelect.value = variant.id;
+      if (this.variantSelect) {
+        this.variantSelect.value = variant.id;
+      }
     }
   }
-  
+
   updateVariantInfo(variant) {
     // Update price
     this.updatePrice(variant);
-    
+
     // Update inventory
     this.updateInventory(variant);
-    
+
     // Update add to cart button
     this.updateAddToCartButton(variant);
-    
+
     // Update SKU
     this.updateSKU(variant);
+
+    // Update Image
+    this.updateImage(variant);
   }
-  
+
+  updateImage(variant) {
+    console.log('🔄 updateImage called for variant:', variant.id);
+
+    if (!variant) {
+      console.error('❌ No variant passed to updateImage');
+      return;
+    }
+
+    if (!variant.featured_media) {
+      console.warn('⚠️ Variant has no featured_media:', variant);
+      return;
+    }
+
+    const mediaId = variant.featured_media.id;
+    console.log('🎯 Target Media ID:', mediaId);
+
+    // Try to find the thumbnail
+    const thumbnail = document.querySelector(`.modern-product__thumbnail[data-media-id="${mediaId}"]`);
+
+    if (thumbnail) {
+      console.log('✅ Found thumbnail element:', thumbnail);
+      console.log('👆 Triggering click on thumbnail...');
+      thumbnail.click();
+    } else {
+      console.error(`❌ Thumbnail NOT found for media ID: ${mediaId}`);
+      // Debug: list all available thumbnails
+      const allThumbnails = document.querySelectorAll('.modern-product__thumbnail');
+      console.log('📋 Available thumbnails:', Array.from(allThumbnails).map(t => t.dataset.mediaId));
+    }
+  }
+
   updatePrice(variant) {
     if (!this.priceElement) return;
-    
+
     const priceHTML = this.generatePriceHTML(variant);
     this.priceElement.innerHTML = priceHTML;
   }
-  
+
   generatePriceHTML(variant) {
     const price = this.formatMoney(variant.price);
     const comparePrice = variant.compare_at_price;
-    
+
     if (comparePrice && comparePrice > variant.price) {
       const comparePriceFormatted = this.formatMoney(comparePrice);
       const savings = this.formatMoney(comparePrice - variant.price);
-      
+
       return `
         <span class="modern-product__price-regular">${comparePriceFormatted}</span>
         <span class="modern-product__price-sale">${price}</span>
@@ -143,13 +187,13 @@ class ModernProduct {
       return `<span class="modern-product__price-current">${price}</span>`;
     }
   }
-  
+
   updateInventory(variant) {
     if (!this.inventoryElement) return;
-    
+
     const inventory = variant.inventory_quantity;
     let statusHTML = '';
-    
+
     if (inventory > 10) {
       statusHTML = '<span class="modern-product__stock-status modern-product__stock-status--in-stock">In Stock</span>';
     } else if (inventory > 0) {
@@ -157,15 +201,15 @@ class ModernProduct {
     } else {
       statusHTML = '<span class="modern-product__stock-status modern-product__stock-status--out-of-stock">Out of Stock</span>';
     }
-    
+
     this.inventoryElement.innerHTML = statusHTML;
   }
-  
+
   updateAddToCartButton(variant) {
     if (!this.addToCartBtn) return;
-    
+
     const textElement = this.addToCartBtn.querySelector('[data-add-to-cart-text]');
-    
+
     if (variant.available) {
       this.addToCartBtn.disabled = false;
       if (textElement) textElement.textContent = 'Add to Cart';
@@ -174,26 +218,26 @@ class ModernProduct {
       if (textElement) textElement.textContent = 'Sold Out';
     }
   }
-  
+
   updateSKU(variant) {
     const skuElement = document.querySelector('.modern-product__sku');
     if (skuElement && variant.sku) {
       skuElement.textContent = `Product Code: ${variant.sku}`;
     }
   }
-  
+
   setupTabs() {
     const tabs = document.querySelectorAll('.modern-product__tab');
     const panels = document.querySelectorAll('.modern-product__tab-panel');
-    
+
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const targetPanel = tab.dataset.tab;
-        
+
         // Remove active class from all tabs and panels
         tabs.forEach(t => t.classList.remove('active'));
         panels.forEach(p => p.classList.remove('active'));
-        
+
         // Add active class to clicked tab and corresponding panel
         tab.classList.add('active');
         const panel = document.querySelector(`[data-panel="${targetPanel}"]`);
@@ -203,51 +247,51 @@ class ModernProduct {
       });
     });
   }
-  
+
   setupFormSubmission() {
     if (!this.form) return;
-    
+
     this.form.addEventListener('submit', (e) => {
       e.preventDefault();
-      
+
       const formData = new FormData(this.form);
       const addToCartBtn = this.addToCartBtn;
       const originalText = addToCartBtn.querySelector('[data-add-to-cart-text]').textContent;
-      
+
       // Update button state
       addToCartBtn.disabled = true;
       addToCartBtn.querySelector('[data-add-to-cart-text]').textContent = 'Adding...';
-      
+
       // Submit to cart
       fetch('/cart/add.js', {
         method: 'POST',
         body: formData
       })
-      .then(response => response.json())
-      .then(data => {
-        // Success - show notification or redirect
-        this.showAddToCartSuccess();
-        
-        // Reset button
-        addToCartBtn.disabled = false;
-        addToCartBtn.querySelector('[data-add-to-cart-text]').textContent = originalText;
-        
-        // Update cart count if element exists
-        this.updateCartCount();
-      })
-      .catch(error => {
-        console.error('Error adding to cart:', error);
-        
-        // Reset button
-        addToCartBtn.disabled = false;
-        addToCartBtn.querySelector('[data-add-to-cart-text]').textContent = originalText;
-        
-        // Show error message
-        this.showAddToCartError();
-      });
+        .then(response => response.json())
+        .then(data => {
+          // Success - show notification or redirect
+          this.showAddToCartSuccess();
+
+          // Reset button
+          addToCartBtn.disabled = false;
+          addToCartBtn.querySelector('[data-add-to-cart-text]').textContent = originalText;
+
+          // Update cart count if element exists
+          this.updateCartCount();
+        })
+        .catch(error => {
+          console.error('Error adding to cart:', error);
+
+          // Reset button
+          addToCartBtn.disabled = false;
+          addToCartBtn.querySelector('[data-add-to-cart-text]').textContent = originalText;
+
+          // Show error message
+          this.showAddToCartError();
+        });
     });
   }
-  
+
   showAddToCartSuccess() {
     // Simple success notification
     const notification = document.createElement('div');
@@ -264,14 +308,14 @@ class ModernProduct {
       z-index: 10000;
       animation: slideIn 0.3s ease;
     `;
-    
+
     document.body.appendChild(notification);
-    
+
     setTimeout(() => {
       notification.remove();
     }, 3000);
   }
-  
+
   showAddToCartError() {
     const notification = document.createElement('div');
     notification.className = 'modern-product__notification modern-product__notification--error';
@@ -287,14 +331,14 @@ class ModernProduct {
       z-index: 10000;
       animation: slideIn 0.3s ease;
     `;
-    
+
     document.body.appendChild(notification);
-    
+
     setTimeout(() => {
       notification.remove();
     }, 3000);
   }
-  
+
   updateCartCount() {
     // Update cart count in header if element exists
     fetch('/cart.js')
@@ -302,7 +346,7 @@ class ModernProduct {
       .then(cart => {
         const cartWrapper = document.querySelector('.header-clean__cart-wrapper');
         let cartCountElement = document.querySelector('.header-clean__cart-count');
-        
+
         if (cart.item_count > 0) {
           // Create cart count element if it doesn't exist
           if (!cartCountElement) {
@@ -310,7 +354,7 @@ class ModernProduct {
             cartCountElement.className = 'header-clean__cart-count';
             cartWrapper.appendChild(cartCountElement);
           }
-          
+
           // Update the count
           cartCountElement.textContent = cart.item_count;
           cartCountElement.classList.remove('header-clean__cart-count--empty');
@@ -325,7 +369,7 @@ class ModernProduct {
         console.error('Error updating cart count:', error);
       });
   }
-  
+
   formatMoney(cents) {
     // Simple money formatting for Indian Rupees
     const rupees = (cents / 100).toFixed(2);
@@ -334,7 +378,7 @@ class ModernProduct {
 }
 
 // Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   if (document.querySelector('[data-product-json]')) {
     new ModernProduct();
   }

@@ -1,5 +1,13 @@
 {
   "sections": {
+    "plywood_banner": {
+      "type": "collection-banner-clean",
+      "settings": {
+        "show_collection_description": false,
+        "show_collection_image": true,
+        "banner_height": "medium"
+      }
+    },
     "main": {
       "type": "main-collection-product-grid",
       "settings": {
@@ -21,6 +29,7 @@
     }
   },
   "order": [
+    "plywood_banner",
     "main"
   ]
 }

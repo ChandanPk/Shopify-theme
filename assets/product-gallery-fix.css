@@ -1,0 +1,41 @@
+/* Product Gallery Click Fix */
+
+/* Make gallery images visually clickable */
+.product__media-item {
+  cursor: pointer !important;
+  position: relative;
+}
+
+.product__media-item img {
+  cursor: pointer !important;
+}
+
+/* Ensure thumbnails are clickable */
+.thumbnail-list__item button {
+  cursor: pointer !important;
+}
+
+/* Add hover effect to show images are clickable */
+.product__media-item:hover {
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+/* Ensure active state is visible */
+.product__media-item.is-active {
+  display: block !important;
+}
+
+/* Make sure non-active items are hidden in thumbnail layout */
+@media screen and (min-width: 750px) {
+  .product--thumbnail .product__media-item:not(.is-active),
+  .product--thumbnail_slider .product__media-item:not(.is-active) {
+    display: none !important;
+  }
+}
+
+/* Visual indicator for active thumbnail */
+.thumbnail-list__item button[aria-current="true"] {
+  border: 2px solid currentColor !important;
+  opacity: 1 !important;
+}

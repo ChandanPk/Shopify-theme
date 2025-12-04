@@ -326,6 +326,35 @@
   transform: scale(1.02);
 }
 
+/* Logo positioning for assortment and explore images */
+.categories-clean__assortment-image,
+.categories-clean__explore-image {
+  position: relative;
+}
+
+.categories-clean__assortment-image .categories-clean__plywood-logo,
+.categories-clean__explore-image .categories-clean__plywood-logo {
+  position: absolute !important;
+  bottom: 20px;
+  right: 20px;
+  width: auto !important;
+  height: 80px !important;
+  max-width: 150px;
+  object-fit: contain !important;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.categories-clean__assortment-image:hover .categories-clean__plywood-logo,
+.categories-clean__explore-image:hover .categories-clean__plywood-logo {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
 .categories-clean__assortment-image .categories-clean__placeholder,
 .categories-clean__lifestyle-image .categories-clean__placeholder {
   width: 250px;
@@ -836,6 +865,15 @@
     height: 350px;
   }
   
+  .categories-clean__assortment-image .categories-clean__plywood-logo,
+  .categories-clean__explore-image .categories-clean__plywood-logo {
+    bottom: 10px;
+    right: 10px;
+    height: 60px !important;
+    max-width: 100px;
+    padding: 8px;
+  }
+  
   /* Three-Section Banner Tablet */
   .categories-clean__banner-container {
     grid-template-columns: 1fr;
@@ -998,6 +1036,15 @@
     height: 250px;
   }
   
+  .categories-clean__assortment-image .categories-clean__plywood-logo,
+  .categories-clean__explore-image .categories-clean__plywood-logo {
+    bottom: 6px;
+    right: 6px;
+    height: 40px !important;
+    max-width: 60px;
+    padding: 4px;
+  }
+  
   /* Three-Section Banner Mobile */
   .categories-clean__banner-section {
     padding: 2rem 1.5rem;
@@ -1132,6 +1179,15 @@
   
   .categories-clean__explore-card-content {
     padding: 0.75rem 0.5rem;
+  }
+  
+  .categories-clean__assortment-image .categories-clean__plywood-logo,
+  .categories-clean__explore-image .categories-clean__plywood-logo {
+    bottom: 4px;
+    right: 4px;
+    height: 35px !important;
+    max-width: 50px;
+    padding: 3px;
   }
 }
 

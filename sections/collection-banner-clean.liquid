@@ -1,0 +1,107 @@
+{{ 'collection-banner-clean.css' | asset_url | stylesheet_tag }}
+
+<section class="collection-banner-clean">
+  <div class="collection-banner-clean__container">
+    {%- if collection.handle == 'plywood' -%}
+      <div class="collection-banner-clean__image">
+        <img src="{{ 'Plywood banner final design.png' | asset_url }}" alt="{{ collection.title }}" loading="eager">
+      </div>
+    {%- elsif collection.handle == 'tiles' -%}
+      <div class="collection-banner-clean__image">
+        <img src="{{ 'Premium tiles Main banner image.png' | asset_url }}" alt="{{ collection.title }}" loading="eager">
+      </div>
+    {%- elsif collection.image -%}
+      <div class="collection-banner-clean__image">
+        {{ collection.image | image_url: width: 1920 | image_tag: alt: collection.title, loading: 'eager' }}
+      </div>
+    {%- endif -%}
+    
+    {%- if section.settings.show_collection_description and collection.description != blank -%}
+      <div class="collection-banner-clean__content">
+        <div class="collection-banner-clean__description">
+          {{ collection.description }}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .collection-banner-clean {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+  
+  .collection-banner-clean__container {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  .collection-banner-clean__image {
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .collection-banner-clean__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .collection-banner-clean__content {
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  .collection-banner-clean__description {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .collection-banner-clean__content {
+      padding: 1rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection Banner Clean",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "banner_height",
+      "label": "Banner height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}
+{% endschema %}

@@ -240,11 +240,21 @@ if (!customElements.get('product-info')) {
       }
 
       updateMedia(html, variantFeaturedMediaId) {
-        if (!variantFeaturedMediaId) return;
-
+        console.log('📸 updateMedia called with variant media ID:', variantFeaturedMediaId);
         const mediaGallerySource = this.querySelector('media-gallery ul');
         const mediaGalleryDestination = html.querySelector(`media-gallery ul`);
 
+        // If no featured media, just refresh the gallery listeners but don't change active media
+        if (!variantFeaturedMediaId) {
+          console.log('⚠️ No featured media for this variant, refreshing listeners only');
+          const mediaGallery = this.querySelector(`media-gallery`);
+          if (mediaGallery && mediaGallery.attachThumbnailClickListeners) {
+            mediaGallery.attachThumbnailClickListeners();
+          }
+          return;
+        }
+
+        console.log('🔄 Refreshing media gallery source data...');
         const refreshSourceData = () => {
           if (this.hasAttribute('data-zoom-on-hover')) enableZoomOnHover(2);
           const mediaGallerySourceItems = Array.from(mediaGallerySource.querySelectorAll('li[data-media-id]'));
@@ -299,10 +309,18 @@ if (!customElements.get('product-info')) {
         }
 
         // set featured media as active in the media gallery
-        this.querySelector(`media-gallery`)?.setActiveMedia?.(
-          `${this.dataset.section}-${variantFeaturedMediaId}`,
-          true
-        );
+        const mediaGallery = this.querySelector(`media-gallery`);
+        if (mediaGallery) {
+          mediaGallery.setActiveMedia?.(
+            `${this.dataset.section}-${variantFeaturedMediaId}`,
+            true
+          );
+
+          // Re-attach thumbnail click listeners after media update
+          if (mediaGallery.attachThumbnailClickListeners) {
+            mediaGallery.attachThumbnailClickListeners();
+          }
+        }
 
         // update media modal
         const modalContent = this.productModal?.querySelector(`.product-media-modal__content`);

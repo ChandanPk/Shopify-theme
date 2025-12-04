@@ -94,10 +94,19 @@
   transform: scale(1.05);
 }
 
+/* Tiles responsive images */
+.categories-clean__tiles-mobile {
+  display: none;
+}
+
+.categories-clean__tiles-desktop {
+  display: block;
+}
+
 /* Plywood Logo Overlay */
 .categories-clean__plywood-logo {
   position: absolute !important;
-  top: 20px;
+  bottom: 20px;
   right: 20px;
   width: auto !important;
   height: 80px !important;
@@ -299,8 +308,17 @@
     height: 200px;
   }
   
+  /* Show mobile tiles image on tablet */
+  .categories-clean__tiles-mobile {
+    display: block;
+  }
+  
+  .categories-clean__tiles-desktop {
+    display: none;
+  }
+  
   .categories-clean__plywood-logo {
-    top: 10px;
+    bottom: 10px;
     right: 10px;
     height: 60px !important;
     max-width: 100px;
@@ -337,7 +355,7 @@
   }
   
   .categories-clean__plywood-logo {
-    top: 6px;
+    bottom: 6px;
     right: 6px;
     height: 40px !important;
     max-width: 60px;
@@ -388,7 +406,7 @@
   }
   
   .categories-clean__plywood-logo {
-    top: 4px;
+    bottom: 4px;
     right: 4px;
     height: 35px !important;
     max-width: 50px;

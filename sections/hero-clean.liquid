@@ -41,7 +41,9 @@
       <div class="hero-clean__image-section">
         <div class="hero-clean__image">
           {%- assign hero_alt = section.settings.title | default: 'Premium Hardware, Plywood, Tiles - Your Complete Building Solutions Partner' -%}
-          {%- if section.settings.image != blank -%}
+          {%- if section.settings.custom_image_url != blank -%}
+            <img src="{{ section.settings.custom_image_url | asset_url }}" alt="{{ hero_alt }}" loading="eager">
+          {%- elsif section.settings.image != blank -%}
             {{ section.settings.image | image_url: width: 1200 | image_tag: alt: hero_alt, loading: 'eager' }}
           {%- else -%}
             <img src="{{ 'hero banner.png' | asset_url }}" alt="{{ hero_alt }}" loading="eager">
@@ -118,6 +120,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "custom_image_url",
+      "label": "Custom Image Filename",
+      "info": "Enter asset filename (e.g., 'Plywood banner final design.png'). This overrides the image picker above."
     },
     {
       "type": "header",

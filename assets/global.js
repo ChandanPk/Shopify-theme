@@ -1066,7 +1066,9 @@ class VariantSelects extends HTMLElement {
   }
 
   connectedCallback() {
+    console.log('🎨 VariantSelects connected');
     this.addEventListener('change', (event) => {
+      console.log('🔄 Variant change event:', event.target.value);
       const target = this.getInputForEventTarget(event.target);
       this.updateSelectionMetadata(event);
 
@@ -1077,6 +1079,7 @@ class VariantSelects extends HTMLElement {
           selectedOptionValues: this.selectedOptionValues,
         },
       });
+      console.log('📢 Published optionValueSelectionChange event');
     });
   }
 

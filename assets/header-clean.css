@@ -22,13 +22,13 @@
 
 /* Main content compensation for promotional banner + header */
 #MainContent {
-  padding-top: calc(32px + 60px) !important; /* promotional banner height + header height */
-  margin-top: 0 !important;
+  padding-top: calc(32px + 60px); /* promotional banner height + header height */
+  margin-top: 0;
 }
 
 @media (max-width: 768px) {
   #MainContent {
-    padding-top: calc(28px + 55px) !important; /* mobile banner + mobile header */
+    padding-top: calc(28px + 55px); /* mobile banner + mobile header */
   }
 }
 
@@ -43,27 +43,15 @@ body {
   padding-top: 0;
 }
 
-/* Universal rule to ensure all pages have proper header spacing */
-#MainContent {
-  padding-top: calc(32px + 60px) !important; /* promotional banner + header height */
-  margin-top: 0 !important;
-}
-
-@media (max-width: 768px) {
-  #MainContent {
-    padding-top: calc(28px + 55px) !important; /* mobile promotional banner + mobile header height */
-  }
-}
-
 .header-clean__wrapper {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 0.75rem 2rem;
+  gap: 1.5rem;
+  padding: 0.5rem 2rem;
   justify-content: space-between;
-  min-height: 70px;
+  min-height: 60px;
 }
 
 @media (max-width: 768px) {
@@ -74,15 +62,17 @@ body {
   }
 }
 
-/* Same Day Delivery Info Section */
+/* Compact Delivery Info Section */
 .header-clean__delivery-info {
   display: flex;
   align-items: center;
-  padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-  border-radius: 20px;
-  margin-right: 1rem;
-  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 6px rgba(255, 165, 0, 0.08);
+  font-size: 0.85rem;
 }
 
 @media (max-width: 768px) {
@@ -91,126 +81,116 @@ body {
   }
 }
 
-.header-clean__delivery-text {
-  font-size: 0.8rem;
-  font-weight: 600;
+.header-clean__delivery-badge {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
   color: white;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  min-width: 28px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(40, 167, 69, 0.2);
 }
 
-/* Professional Logo */
+.header-clean__delivery-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #495057;
+  margin-right: 0.25rem;
+}
+
+.header-clean__location-compact {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.header-clean__location-compact:hover {
+  background: rgba(255, 165, 0, 0.1);
+}
+
+.header-clean__location-icon {
+  width: 16px;
+  height: 16px;
+  color: #FFA500;
+  stroke: currentColor;
+}
+
+.header-clean__location-code {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.header-clean__location-arrow {
+  width: 12px;
+  height: 12px;
+  stroke: #6c757d;
+  stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.header-clean__location-compact:hover .header-clean__location-arrow {
+  transform: rotate(180deg);
+}
+
+/* Compact Logo */
 .header-clean__logo {
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: #1a1a1a;
+  color: #333;
   font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  transition: all 0.3s ease;
-  padding: 0.5rem 0;
+  transition: transform 0.2s ease;
 }
 
 .header-clean__logo:hover {
-  transform: translateY(-1px);
-  opacity: 0.85;
+  transform: scale(1.02);
 }
 
 .header-clean__logo-image {
-  max-height: 50px;
+  max-height: 35px;
   width: auto;
-  object-fit: contain;
-  transition: all 0.3s ease;
 }
 
-.header-clean__logo:hover .header-clean__logo-image {
-  filter: brightness(1.05);
-}
-
-/* Professional Brand Logo - Text Only */
+/* Compact Brand Logo */
 .header-clean__logo-brand {
   display: flex;
   align-items: center;
+  gap: 0.4rem;
 }
 
-/* Icon styles (commented out - icon removed)
 .header-clean__logo-icon {
-  width: 42px;
-  height: 42px;
+  width: 28px;
+  height: 28px;
   background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-  border-radius: 8px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 12px rgba(255, 165, 0, 0.25);
-  transition: all 0.3s ease;
-}
-
-.header-clean__logo:hover .header-clean__logo-icon {
-  box-shadow: 0 5px 18px rgba(255, 165, 0, 0.35);
-  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(255, 165, 0, 0.3);
 }
 
 .header-clean__logo-icon svg {
-  width: 22px;
-  height: 22px;
-  stroke: #1a1a1a;
+  width: 16px;
+  height: 16px;
+  stroke: #333;
   stroke-width: 2.5;
 }
-*/
 
 .header-clean__brand-name {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #1a1a1a;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-
-/* Mobile responsive logo styles */
-@media (max-width: 1024px) {
-  .header-clean__logo {
-    font-size: 1.4rem;
-  }
-  
-  .header-clean__logo-image {
-    max-height: 44px;
-  }
-  
-  .header-clean__brand-name {
-    font-size: 1.4rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .header-clean__logo {
-    font-size: 1.3rem;
-    padding: 0.3rem 0;
-  }
-  
-  .header-clean__logo-image {
-    max-height: 38px;
-  }
-  
-  .header-clean__brand-name {
-    font-size: 1.3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .header-clean__logo {
-    font-size: 1.2rem;
-  }
-  
-  .header-clean__logo-image {
-    max-height: 34px;
-  }
-  
-  .header-clean__brand-name {
-    font-size: 1.2rem;
-  }
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: -0.02em;
 }
 
 /* Compact Search Container */
@@ -448,20 +428,6 @@ body {
   opacity: 1;
 }
 
-/* Disabled Navigation Link */
-.header-clean__nav-link--disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.header-clean__nav-link--disabled:hover {
-  color: #333;
-  background: transparent;
-  transform: none;
-  box-shadow: none;
-}
-
 /* Dropdown Styles */
 .header-clean__dropdown {
   position: absolute;
@@ -570,20 +536,6 @@ body {
 
 .header-clean__dropdown-link:hover .header-clean__dropdown-icon svg {
   stroke: white;
-}
-
-/* Disabled Dropdown Link */
-.header-clean__dropdown-link--disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.header-clean__dropdown-link--disabled:hover {
-  background: #f8f8f8;
-  color: #333;
-  transform: none;
-  box-shadow: none;
 }
 
 .header-clean__dropdown-link-title {
@@ -707,7 +659,11 @@ body {
   }
 }
 
-/* Removed empty cart count styling since we don't show count when empty */
+.header-clean__cart-count--empty {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  opacity: 1;
+  animation: none;
+}
 
 /* Mobile Menu Toggle */
 .header-clean__menu-toggle {
@@ -1077,28 +1033,19 @@ html, body {
   padding: 0;
 }
 
-/* Ensure content flows properly after fixed headers - override any conflicting styles */
+/* Ensure content flows properly after fixed headers */
 .template-index #MainContent,
 .template-product #MainContent,
 .template-collection #MainContent,
-.template-page #MainContent,
-.template-article #MainContent,
-.template-blog #MainContent,
-.template-cart #MainContent,
-.template-search #MainContent {
+.template-page #MainContent {
   padding-top: calc(32px + 60px) !important; /* banner + header */
-  margin-top: 0 !important;
 }
 
 @media (max-width: 768px) {
   .template-index #MainContent,
   .template-product #MainContent,
   .template-collection #MainContent,
-  .template-page #MainContent,
-  .template-article #MainContent,
-  .template-blog #MainContent,
-  .template-cart #MainContent,
-  .template-search #MainContent {
+  .template-page #MainContent {
     padding-top: calc(28px + 55px) !important; /* mobile banner + mobile header */
   }
 }
@@ -1417,7 +1364,7 @@ body.mobile-menu-open {
   }
 }
 
-/* Hide delivery info on smaller screens to prevent overlap */
+/* Ensure delivery info is hidden on mobile to prevent overlap */
 @media (max-width: 1024px) {
   .header-clean__delivery-info {
     display: none !important;
