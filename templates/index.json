@@ -1,31 +1,30 @@
-
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_clean": {
       "type": "hero-clean",
       "settings": {
-  "badge_text": "",
-  "title": "Premium Hardware, Plywood & Tiles",
+        "badge_text": "",
+        "title": "Premium Hardware, Plywood & Tiles",
         "subtitle": "Your Complete Building Solutions Partner",
-  "description": "<p>From handles and knobs to premium plywood and quality tiles - we provide everything you need for your construction and renovation projects. 25+ years of expertise in quality materials.</p>",
-        "show_features": true,
-        "feature_1": "Premium Materials (SS 304, Zinc Alloy)",
-        "feature_2": "Red & Red Core Plywood",
-        "feature_3": "25+ Years Experience",
+        "description": "<p>From handles and knobs to premium plywood and quality tiles - we provide everything you need for your construction and renovation projects. 25+ years of expertise in quality materials.</p>",
         "button_1_text": "EXPLORE Collections",
         "button_1_link": "/collections",
-        "button_2_text": "REQUEST QUOTE",
-        "button_2_link": "/pages/contact",
         "show_stats": true,
         "stat_1_number": "25+",
         "stat_1_label": "Years Experience",
         "stat_2_number": "3",
         "stat_2_label": "Main Categories",
         "stat_3_number": "100%",
-        "stat_3_label": "Quality Assured",
-        "reverse_layout": false,
-        "full_width": false,
-        "show_scroll_indicator": true
+        "stat_3_label": "Quality Assured"
       }
     },
     "four_categories": {
@@ -34,9 +33,7 @@
         "title": "Our Four Main Categories",
         "description": "<p>Discover our complete range of building materials and hardware solutions</p>"
       }
-    
     }
-
   },
   "order": [
     "hero_clean",
