@@ -1,5 +1,6 @@
-# OS generated files #
-######################
+# =========================
+# OS generated files
+# =========================
 .DS_Store
 .DS_Store?
 ._*
@@ -7,11 +8,40 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# =========================
+# Node / tooling
+# =========================
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Shopify CLI files
+# =========================
+# Shopify CLI
+# =========================
 .shopify/
+.shopify.lock
 
-## Release files
-release
+# =========================
+# Shopify store-specific data (DO NOT COMMIT)
+# =========================
+config/settings_data.json
+
+# =========================
+# Build / release artifacts
+# =========================
+release/
 *.zip
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.*
+
+# =========================
+# Editor / IDE
+# =========================
+.vscode/
+.idea/
